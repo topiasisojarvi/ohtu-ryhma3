@@ -4,7 +4,7 @@ class Program
     static void Main()
     {
         Console.WriteLine("Ohjelma käynnistyy!!! ");
-        Console.WriteLine("Valitse toiminto: \nEnter = lisää \nP = poista \nL = lue");
+        Console.WriteLine("Valitse toiminto: \nEnter = lisää \nM = muokkaa \nP = poista \nL = lue");
 
         while (true)
         {
@@ -13,6 +13,11 @@ class Program
             if (painallus.Key == ConsoleKey.Enter)
             {
                 Lisaa.Suorita();
+            }
+
+            if (painallus.Key == ConsoleKey.M)
+            {
+                Muokkaa.Suorita();
             }
 
             if (painallus.Key == ConsoleKey.P)
