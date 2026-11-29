@@ -19,12 +19,20 @@ public static void Suorita ()
             }
         }
 
-        string poistettavanId = Console.ReadLine();
+        string? poistettavanId = Console.ReadLine();
+
+         if (string.IsNullOrWhiteSpace(poistettavanId))
+        {
+            Console.WriteLine("Virheellinen syöte, mitään ei poistettu.");
+            return;
+        }
+
+        poistettavanId = poistettavanId.Trim();
 
         string[] kaikkiRivit = File.ReadAllLines(polku);
 
         string[] uudetRivit = kaikkiRivit
-            .Where(rivi => !rivi.TrimStart().StartsWith(poistettavanId))
+            .Where(rivi => !rivi.TrimStart().StartsWith(poistettavanId + "|"))
             .ToArray();
 
             File.WriteAllLines(polku, uudetRivit);

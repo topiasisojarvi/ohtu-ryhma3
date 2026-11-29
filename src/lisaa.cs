@@ -11,7 +11,7 @@ public static void LisaaLahde(string polku)
         Console.WriteLine($"ID: {id}");
 
         Console.Write("Tyyppi: ");
-        string tyyppi = Console.ReadLine() ?? "";
+        string tyyppi = ValitseTyyppi();
 
         Console.Write("Nimi: ");
         string nimi = Console.ReadLine() ?? "";
@@ -20,12 +20,52 @@ public static void LisaaLahde(string polku)
         string tekija = Console.ReadLine() ?? "";
 
         Console.Write("Vuosiluku: ");
-        string vuosi = Console.ReadLine() ?? "";
+        string vuosi = LueVuosi();
 
         string line = string.Join("|", id, tyyppi, nimi, tekija, vuosi);
 
         File.AppendAllText(polku, line + Environment.NewLine);
     }
+
+    static readonly string[] Tyypit = { "Kirja", "Artikkeli", "Verkkosivu", "Video", "Muu" };
+
+static string ValitseTyyppi()
+{
+    while (true)
+    {
+        Console.WriteLine("Tyyppi:");
+        for (int i = 0; i < Tyypit.Length; i++)
+        {
+            Console.WriteLine($"  {i + 1}) {Tyypit[i]}");
+        }
+        Console.Write("Valinta: ");
+
+        string? syote = Console.ReadLine();
+
+        if (int.TryParse(syote, out int valinta) && valinta >= 1 && valinta <= Tyypit.Length)
+        {
+            return Tyypit[valinta - 1];
+        }
+
+        Console.WriteLine("Virheellinen valinta, yritä uudelleen.\n");
+    }
+}
+
+static string LueVuosi()
+{
+    while (true)
+    {
+        Console.Write("Vuosiluku: ");
+        string? syote = Console.ReadLine();
+
+        if (int.TryParse(syote, out int vuosi) && vuosi >= 1 && vuosi <= DateTime.Now.Year)
+        {
+            return vuosi.ToString();
+        }
+
+        Console.WriteLine("Anna kelvollinen vuosiluku.");
+    }
+}
 private static string GetNextId(string path)
 {
     if (!File.Exists(path)) return "1";
