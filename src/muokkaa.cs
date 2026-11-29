@@ -13,12 +13,11 @@ public class Muokkaa
         MuokkaaLahde(polku);
     }
 
-
     public static void MuokkaaLahde(string polku)
     {
         if (!File.Exists(polku))
         {
-            Console.WriteLine("Lähdetiedostoa ei löytynyt.");
+            Console.WriteLine("Lähdetiedostoa ei löytynyt."); return;
         }
 
         string[] rivit = File.ReadAllLines(polku);
