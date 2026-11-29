@@ -1,14 +1,106 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
 
 public class Muokkaa
 {
-    //static string polku = "../../../../data/lahteet.txt";
+    static string polku = "../../../../data/lahteet.txt";
 
     public static void Suorita()
     {
-        Console.WriteLine("kohta pääset muokkaamaan");
+        MuokkaaLahde(polku);
     }
 
+
+    public static void MuokkaaLahde(string polku)
+    {
+        if (!File.Exists(polku))
+        {
+            Console.WriteLine("Lähdetiedostoa ei löytynyt.");
+        }
+
+        string[] rivit = File.ReadAllLines(polku);
+        string[] lahderivit = rivit
+            .Where(r => !r.TrimStart().StartsWith(";") && r.Contains('|'))
+            .ToArray();
+
+        if (lahderivit.Length == 0)
+        {
+            Console.WriteLine("Ei muokattavia lähteitä.");
+            return;
+        }
+
+        Console.WriteLine("Valitse muokattavan lähteen ID:");
+        foreach (string rivi in lahderivit)
+        {
+            Console.WriteLine(rivi.Replace("|", " "));
+        }
+
+        string id = (Console.ReadLine() ?? "").Trim();
+        int indeksi = EtsiRiviIndeksiIdlla(rivit, id);
+
+        if (indeksi == -1)
+        {
+            Console.WriteLine("Annettua ID:tä ei löytynyt.");
+            return;
+        }
+
+        string[] osat = rivit[indeksi].Split('|');
+        string nykyinenTyyppi = osat.Length > 1 ? osat[1] : "";
+        string nykyinenNimi = osat.Length > 2 ? osat[2] : "";
+        string nykyinenTekija = osat.Length > 3 ? osat[3] : "";
+        string nykyinenVuosi = osat.Length > 4 ? osat[4] : "";
+
+        Console.WriteLine("Jätä kenttä tyhjäksi, jos haluat säilyttää nykyisen tiedon.");
+       
+        Console.Write($"Tyyppi ({nykyinenTyyppi}): ");
+        string uusiTyyppi = LueTaiSailyta(Console.ReadLine(), nykyinenTyyppi);
+
+        Console.Write($"Nimi ({nykyinenNimi}): ");
+        string uusiNimi = LueTaiSailyta(Console.ReadLine(), nykyinenNimi);
+
+        Console.Write($"Tekijä ({nykyinenTekija}): ");
+        string uusiTekija = LueTaiSailyta(Console.ReadLine(), nykyinenTekija);
+
+        Console.Write($"Vuosiluku ({nykyinenVuosi}): ");
+        string uusiVuosi = LueTaiSailyta(Console.ReadLine(), nykyinenVuosi);
+
+        rivit[indeksi] = MuodostaMuokattuRivi(id, uusiTyyppi, uusiNimi, uusiTekija, uusiVuosi);
+        File.WriteAllLines(polku, rivit);
+
+        Console.WriteLine("Lähde päivitetty.");
+
+    }
+
+    public static int EtsiRiviIndeksiIdlla(string[] rivit, string id)
+    {
+        if (string.IsNullOrWhiteSpace(id)) return -1;
+
+        for (int i = 0; i < rivit.Length; i++)
+        {
+            string rivi = rivit[i];
+            if (rivi.TrimStart().StartsWith(";") || !rivi.Contains('|')) continue;
+
+            string riviId = rivi.Split('|')[0].Trim();
+            if (riviId == id.Trim())
+            {
+                return i;
+            }
+
+        }
+
+        return -1; 
+    }
+
+    public static string LueTaiSailyta(string? syote, string nykyinenArvo)
+    {
+        return string.IsNullOrWhiteSpace(syote) ? nykyinenArvo : syote.Trim();
+    }
+
+    public static string MuodostaMuokattuRivi(string id, string tyyppi, string nimi, string tekija, string vuosi)
+    {
+        return string.Join("|", id.Trim(), tyyppi, nimi, tekija, vuosi);
+    }
 }
