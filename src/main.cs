@@ -4,7 +4,7 @@ class Program
     static void Main()
     {
         Console.WriteLine("Ohjelma käynnistyy!!! ");
-        Console.WriteLine("Valitse toiminto: \nEnter = lisää \nM = muokkaa \nP = poista \nL = lue");
+        Console.WriteLine("Valitse toiminto: \nEnter = lisää \nM = muokkaa \nP = poista \nL = lue \nC = muunna BibTeX-muotoon");
 
         while (true)
         {
@@ -27,6 +27,11 @@ class Program
 
             if (painallus.Key == ConsoleKey.L){
                 Lukija.Suorita();
+            }
+
+            if (painallus.Key == ConsoleKey.C)
+            {
+                BibtexMuunnin.Suorita();
             }
         }
     }
