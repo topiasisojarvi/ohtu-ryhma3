@@ -16,7 +16,7 @@ class Program
     static void Main()
     {
         Console.WriteLine("Ohjelma käynnistyy!!! ");
-        Console.WriteLine("Valitse toiminto: \nEnter = lisää \nM = muokkaa \nP = poista \nL = lue");
+        Console.WriteLine("Valitse toiminto: \nEnter = lisää \nM = muokkaa \nP = poista \nL = lue \nB = muunna BibTeX-muotoon");
 
         ConsoleKey? valinta;
         while ((valinta = LueValinta()) != null)
@@ -25,6 +25,7 @@ class Program
             if (valinta == ConsoleKey.M) Muokkaa.Suorita();
             if (valinta == ConsoleKey.P) Poista.Suorita();
             if (valinta == ConsoleKey.L) Lukija.Suorita();
+            if (valinta == ConsoleKey.B) BibtexMuunnin.Suorita();
         }
     }
 }

@@ -17,13 +17,7 @@
   <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Compile Include="../../src/poista.cs" Link="poista.cs" />
-    <Compile Include="../../src/lukija.cs" Link="lukija.cs" />
-    <Compile Include="../../src/lisaa.cs" Link="lisaa.cs" />
-  </ItemGroup>
-
+  
   <ItemGroup>
     <ProjectReference Include="..\..\src\miniproji.csproj" />
   </ItemGroup>

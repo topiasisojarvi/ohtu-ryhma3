@@ -52,17 +52,20 @@ public class LukijaTestit
         string tiedosto = Path.Combine(dataKansio, "lahteet.txt");
         File.WriteAllLines(tiedosto, rivit);
 
+        TextReader vanhaSyote = Console.In;
         TextWriter vanhaTulostus = Console.Out;
         var tulostus = new StringWriter();
 
         try
         {
+            Console.SetIn(new StringReader(Environment.NewLine + Environment.NewLine + Environment.NewLine));
             Console.SetOut(tulostus);
             Lukija.Suorita(tiedosto);
             return tulostus.ToString();
         }
         finally
         {
+            Console.SetIn(vanhaSyote);
             Console.SetOut(vanhaTulostus);
             Directory.Delete(testikansio, true);
         }
