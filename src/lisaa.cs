@@ -16,8 +16,17 @@ public static void LisaaLahde(string polku)
         Console.Write("Nimi: ");
         string nimi = Console.ReadLine() ?? "";
 
-        Console.Write("Tekijä: ");
-        string tekija = Console.ReadLine() ?? "";
+        //Käydään kaikki tekijät läpi ja erotetaan ne pilkulla
+        Console.WriteLine("Tekijät (tyhjä rivi + enter lopettaa lisäämisen):");
+        var tekijat = new List<string>();
+        while (true)
+        {
+            Console.Write($"Tekijä {tekijat.Count + 1}: ");
+            string t = (Console.ReadLine() ?? "").Trim();
+            if (t == "") break;
+            tekijat.Add(t);
+        }
+        string tekija = string.Join(", ", tekijat);
 
         Console.Write("Vuosiluku: ");
         string vuosi = LueVuosi();
