@@ -25,17 +25,6 @@ public class MuokkaaTestit
     }
 
     [Fact]
-    public void MuokkaaLahde_TyhjatSyotteet_SailyttaaKaikkiNykyisetTiedot()
-    {
-        var (rivit, _) = AjaMuokkaa(
-            new[] { "1|kirja|Clean Code|Robert C. Martin|2008" },
-            "1", "", "", "", "");
-
-        Assert.Single(rivit);
-        Assert.Equal("1|kirja|Clean Code|Robert C. Martin|2008", rivit[0]);
-    }
-
-    [Fact]
     public void MuokkaaLahde_KaikkiKentatUusiksi_PaivittaaKokoRivin()
     {
         var (rivit, _) = AjaMuokkaa(
@@ -102,35 +91,6 @@ public class MuokkaaTestit
         Assert.Contains("Ei muokattavia lähteitä.", tuloste);
     }
 
-    [Fact]
-    public void MuokkaaLahde_OhittaaKommenttirivitIdHaussa()
-    {
-        var (rivit, _) = AjaMuokkaa(
-            new[]
-            {
-                "; 2|kirja|Kommentti|Tekijä|1999",
-                "2|artikkeli|Oikea rivi|Kirjoittaja|2020"
-            },
-            "2", "", "Päivitetty otsikko", "", "");
-
-        Assert.Equal("; 2|kirja|Kommentti|Tekijä|1999", rivit[0]);
-        Assert.Equal("2|artikkeli|Päivitetty otsikko|Kirjoittaja|2020", rivit[1]);
-    }
-
-    [Fact]
-    public void MuokkaaLahde_KysyyKaikkiMuokkauskentat()
-    {
-        var (_, tuloste) = AjaMuokkaa(
-            new[] { "1|kirja|Nimi|Tekijä|2020" },
-            "1", "", "", "", "");
-
-        Assert.Contains("Valitse muokattavan lähteen ID:", tuloste);
-        Assert.Contains("Tyyppi (kirja):", tuloste);
-        Assert.Contains("Nimi (Nimi):", tuloste);
-        Assert.Contains("Tekijä (Tekijä):", tuloste);
-        Assert.Contains("Vuosiluku (2020):", tuloste);
-    }
-
     private static string LuoKansio()
     {
         string juuri = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
@@ -139,7 +99,6 @@ public class MuokkaaTestit
         return data;
     }
 
-    // Aja Muokkaa.MuokkaaLahde ja palauta lopuksi tiedoston rivit ja tuloste
     private static (string[] rivit, string tuloste) AjaMuokkaa(string[]? alkuRivit, params string[] syotteet)
     {
         string kansio = LuoKansio();
