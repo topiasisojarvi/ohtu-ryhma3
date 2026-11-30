@@ -17,10 +17,10 @@ public class LisaaTestit
                 "1|kirja|Clean Code|Robert C. Martin|2008",
                 "2|artikkeli|No Silver Bullet|Fred Brooks|1986"
             },
-            "kirja", "The Pragmatic Programmer", "Andrew Hunt", "", "1999");
+            "1", "The Pragmatic Programmer", "Andrew Hunt", "", "1999");
 
         Assert.Equal(3, rivit.Length);
-        Assert.Equal("3|kirja|The Pragmatic Programmer|Andrew Hunt|1999", rivit[2]);
+        Assert.Equal("3|Kirja|The Pragmatic Programmer|Andrew Hunt|1999", rivit[2]);
     }
 
     [Fact]
@@ -32,7 +32,7 @@ public class LisaaTestit
             "2|artikkeli|No Silver Bullet|Fred Brooks|1986"
         };
 
-        var (rivit, _) = AjaLisaa(alkuperaiset, "kirja", "Uusi", "Tekijä", "", "2020");
+        var (rivit, _) = AjaLisaa(alkuperaiset, "1", "Uusi", "Tekijä", "", "2020");
 
         Assert.Equal(alkuperaiset[0], rivit[0]);
         Assert.Equal(alkuperaiset[1], rivit[1]);
@@ -42,7 +42,7 @@ public class LisaaTestit
     {
         var (rivit, _) = AjaLisaa(
             Array.Empty<string>(),
-            "kirja", "Uusi", "Tekijä", "", "2020");
+            "1", "Uusi", "Tekijä", "", "2020");
 
         Assert.Single(rivit);
         Assert.StartsWith("1|", rivit[0]);
@@ -58,7 +58,7 @@ public class LisaaTestit
                 "7|kirja|C|D|2001",
                 "3|kirja|E|F|2002"
             },
-            "kirja", "Uusi", "Tekijä", "", "2020");
+            "1", "Uusi", "Tekijä", "", "2020");
 
         Assert.StartsWith("8|", rivit.Last());
     }
@@ -68,7 +68,7 @@ public class LisaaTestit
     {
         var (_, tuloste) = AjaLisaa(
             new[] { "1|kirja|A|B|2000" },
-            "kirja", "Uusi", "Tekijä", "", "2020");
+            "1", "Uusi", "Tekijä", "", "2020");
 
         Assert.Contains("ID: 2", tuloste);
     }
@@ -76,7 +76,7 @@ public class LisaaTestit
     [Fact]
     public void LisaaLahde_KysyyKaikkiKentat()
     {
-        var (_, tuloste) = AjaLisaa(null, "kirja", "Nimi", "Tekijä", "", "2020");
+        var (_, tuloste) = AjaLisaa(null, "1", "Nimi", "Tekijä", "", "2020");
 
         Assert.Contains("Tyyppi:", tuloste);
         Assert.Contains("Nimi:", tuloste);
@@ -96,10 +96,10 @@ public class LisaaTestit
         {
             Console.SetOut(new StringWriter());
 
-            Console.SetIn(new StringReader("kirja\nEnsimmäinen\nA\n2000\n"));
+            Console.SetIn(new StringReader("1\nEnsimmäinen\nA\n\n2000\n"));
             Lisaa.LisaaLahde(tiedosto);
 
-            Console.SetIn(new StringReader("kirja\nToinen\nB\n2001\n"));
+            Console.SetIn(new StringReader("1\nToinen\nB\n\n2001\n"));
             Lisaa.LisaaLahde(tiedosto);
 
             var rivit = File.ReadAllLines(tiedosto);
@@ -119,10 +119,10 @@ public class LisaaTestit
     [Fact]
     public void LisaaLahde_UseampiTekija_ErotetaanPilkulla()
     {
-        var (rivit, _) = AjaLisaa(null, "kirja", "Design Patterns",
+        var (rivit, _) = AjaLisaa(null, "1", "Design Patterns",
         "Erich Gamma", "Richard Helm", "", "1994");
 
-        Assert.Equal("1|kirja|Design Patterns|Erich Gamma, Richard Helm|1994", rivit[0]);
+        Assert.Equal("1|Kirja|Design Patterns|Erich Gamma, Richard Helm|1994", rivit[0]);
     }
 
     private static string LuoKansio()

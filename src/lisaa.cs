@@ -10,13 +10,11 @@ public static void LisaaLahde(string polku)
         string id = GetNextId(polku);
         Console.WriteLine($"ID: {id}");
 
-        Console.Write("Tyyppi: ");
         string tyyppi = ValitseTyyppi();
 
         Console.Write("Nimi: ");
         string nimi = Console.ReadLine() ?? "";
 
-        //Käydään kaikki tekijät läpi ja erotetaan ne pilkulla
         Console.WriteLine("Tekijät (tyhjä rivi + enter lopettaa lisäämisen):");
         var tekijat = new List<string>();
         while (true)
@@ -28,7 +26,6 @@ public static void LisaaLahde(string polku)
         }
         string tekija = string.Join(", ", tekijat);
 
-        Console.Write("Vuosiluku: ");
         string vuosi = LueVuosi();
 
         string line = string.Join("|", id, tyyppi, nimi, tekija, vuosi);
@@ -50,6 +47,7 @@ static string ValitseTyyppi()
         Console.Write("Valinta: ");
 
         string? syote = Console.ReadLine();
+        if (syote == null) throw new EndOfStreamException("Syöte loppui.");
 
         if (int.TryParse(syote, out int valinta) && valinta >= 1 && valinta <= Tyypit.Length)
         {
@@ -66,6 +64,7 @@ static string LueVuosi()
     {
         Console.Write("Vuosiluku: ");
         string? syote = Console.ReadLine();
+        if (syote == null) throw new EndOfStreamException("Syöte loppui.");
 
         if (int.TryParse(syote, out int vuosi) && vuosi >= 1 && vuosi <= DateTime.Now.Year)
         {
