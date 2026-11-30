@@ -3,7 +3,7 @@
 Library    Process
 Library    OperatingSystem
 
-Test Setup    Valmistele Testiymparisto
+Test Setup    Valmistele testiymparisto
 
 *** Variables ***
 ${TEST_ROOT}    ${OUTPUT DIR}${/}robot-test-run
@@ -12,7 +12,7 @@ ${DATA_DIR}     ${TEST_ROOT}${/}data
 ${DATA_FILE}    ${DATA_DIR}${/}lahteet.txt
 
 *** Test Cases ***
-Lahteen Lisaaminen Onnistuu
+Lahteen lisaaminen onnistuu
     ${syote}=    Set Variable
     ...    ${\n}1${\n}Robot-testikirja${\n}Testitekija${\n}${\n}2024${\n}
 
@@ -28,7 +28,7 @@ Lahteen Lisaaminen Onnistuu
     ${sisalto}=    Get File    ${DATA_FILE}
     Should Contain    ${sisalto}    2|Kirja|Robot-testikirja|Testitekija|2024
 
-Uusi Lahde Saa Seuraavan IDn
+Uusi lahde saa seuraavan IDn
     ${syote}=    Set Variable
     ...    ${\n}1${\n}Toinen testikirja${\n}Toinen tekija${\n}${\n}2023${\n}
 
@@ -45,7 +45,7 @@ Uusi Lahde Saa Seuraavan IDn
     Should Contain    ${sisalto}    2|Kirja|Toinen testikirja|Toinen tekija|2023
 
 *** Keywords ***
-Valmistele Testiymparisto
+Valmistele testiymparisto
     ${dll}=    Normalize Path
     ...    ${CURDIR}${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll
     Set Suite Variable    ${DLL}    ${dll}

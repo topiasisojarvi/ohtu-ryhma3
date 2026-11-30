@@ -3,7 +3,7 @@
 Library    Process
 Library    OperatingSystem
 
-Test Setup    Valmistele Testiymparisto
+Test Setup    Valmistele testiymparisto
 
 *** Variables ***
 ${TEST_ROOT}    ${OUTPUT DIR}${/}robot-test-run
@@ -12,7 +12,7 @@ ${DATA_DIR}     ${TEST_ROOT}${/}data
 ${DATA_FILE}    ${DATA_DIR}${/}lahteet.txt
 
 *** Test Cases ***
-Lahteen Nimen Muuttaminen Onnistuu
+Lahteen nimen muuttaminen onnistuu
     ${syote}=    Set Variable
     ...    M${\n}1${\n}${\n}Uusi nimi${\n}${\n}${\n}
 
@@ -28,7 +28,7 @@ Lahteen Nimen Muuttaminen Onnistuu
     ${sisalto}=    Get File    ${DATA_FILE}
     Should Contain    ${sisalto}    1|Kirja|Uusi nimi|Vanha tekija|2020
 
-Tyhjat Kentat Sailyttavat Vanhat Tiedot
+Tyhjat kentat sailyttavat vanhat tiedot
     ${syote}=    Set Variable
     ...    M${\n}1${\n}${\n}${\n}${\n}${\n}
 
@@ -43,7 +43,7 @@ Tyhjat Kentat Sailyttavat Vanhat Tiedot
     ${sisalto}=    Get File    ${DATA_FILE}
     Should Contain    ${sisalto}    1|Kirja|Vanha kirja|Vanha tekija|2020
 
-Virheellinen ID Ei Muuta Lahdetta
+Virheellinen ID ei muuta lahdetta
     ${syote}=    Set Variable
     ...    M${\n}999${\n}
 
@@ -60,7 +60,7 @@ Virheellinen ID Ei Muuta Lahdetta
     Should Contain    ${sisalto}    1|Kirja|Vanha kirja|Vanha tekija|2020
 
 *** Keywords ***
-Valmistele Testiymparisto
+Valmistele testiymparisto
     ${dll}=    Normalize Path
     ...    ${CURDIR}${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll
     Set Suite Variable    ${DLL}    ${dll}

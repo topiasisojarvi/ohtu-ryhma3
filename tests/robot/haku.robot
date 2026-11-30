@@ -6,7 +6,7 @@ Library    Process
 ${APP_DIR}    ${CURDIR}${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0
 
 *** Test Cases ***
-Lahteiden Lukeminen Tulostaa Lahteet
+Lahteiden lukeminen tulostaa lahteet
     ${tulos}=    Run Process
     ...    dotnet
     ...    miniproji.dll
@@ -18,7 +18,7 @@ Lahteiden Lukeminen Tulostaa Lahteet
     Should Contain    ${tulos.stdout}    No Silver Bullet
     Should Contain    ${tulos.stdout}    Refactoring
 
-"|" Eivat Nay Tulosteessa
+"|" eivat nay tulosteessa
     ${tulos}=    Run Process
     ...    dotnet
     ...    miniproji.dll

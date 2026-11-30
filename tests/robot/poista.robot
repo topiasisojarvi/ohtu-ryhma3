@@ -2,7 +2,7 @@
 *** Settings ***
 Library    Process
 Library    OperatingSystem
-Test Setup    Valmistele Testiymparisto
+Test Setup    Valmistele testiymparisto
 
 *** Variables ***
 ${TEST_ROOT}    ${OUTPUT DIR}${/}robot-test-run
@@ -11,7 +11,7 @@ ${DATA_DIR}     ${TEST_ROOT}${/}data
 ${DATA_FILE}    ${DATA_DIR}${/}lahteet.txt
 
 *** Test Cases ***
-Lahteen Poistaminen Onnistuu
+Lahteen poistaminen onnistuu
     ${syote}=    Set Variable
     ...    P${\n}1${\n}
     ${tulos}=    Run Process
@@ -27,7 +27,7 @@ Lahteen Poistaminen Onnistuu
     Should Not Contain    ${sisalto}    1|Kirja|Vanha kirja|Vanha tekija|2020
     Should Contain    ${sisalto}    2|Artikkeli|Toinen lahde|Toinen tekija|2021
 
-Tyhja ID Ei Poista Lahdetta
+Tyhja ID ei poista lahdetta
     ${syote}=    Set Variable
     ...    P${\n}${\n}
     ${tulos}=    Run Process
@@ -44,7 +44,7 @@ Tyhja ID Ei Poista Lahdetta
     Should Contain    ${sisalto}    2|Artikkeli|Toinen lahde|Toinen tekija|2021
 
 *** Keywords ***
-Valmistele Testiymparisto
+Valmistele testiymparisto
     ${dll}=    Normalize Path
     ...    ${CURDIR}${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll
     Set Suite Variable    ${DLL}    ${dll}
