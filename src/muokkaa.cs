@@ -4,7 +4,7 @@ using System.Linq;
 
 public class Muokkaa
 {
-    static string polku = "../../../../data/lahteet.txt";
+    static readonly string polku = TiedostoPolku.Lahteet;
 
     public static void Suorita()
     {

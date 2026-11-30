@@ -1,7 +1,8 @@
 ;Puolipisteet toimivat kommentteina, joten rivit joissa niitä on ohitetaan
 ;id|tyyppi|nimi	  |tekijä, 2. tekijä |vuosiluku : useat tekijät erotetaan ','
 1|kirja|Clean Code|Robert C. Martin|2010
-2|artikkeli|No Silver Bullet|Fred Brooks|1986
+2|artikkeli|No Silver Bullet|Testi Testinen|1986
 4|kirja|Refactoring|Martin Fowler|1999
 5|kirja|The Mythical Man-Month|Fred Brooks|1975
 
+6|Muu|Kokeilukirja|Testi Testinen|2021

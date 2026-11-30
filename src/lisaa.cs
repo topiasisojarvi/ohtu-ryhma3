@@ -1,5 +1,5 @@
 public class Lisaa{
-static string polku = "../data/lahteet.txt";
+static readonly string polku = TiedostoPolku.Lahteet;
 public static void Suorita()
     {
         LisaaLahde(polku);

@@ -3,9 +3,11 @@ using System.IO;
 
 public class Lukija
 {
-    const string OletusPolku = "../../../../data/lahteet.txt";
-    public static List<string> Suorita(string polku = OletusPolku)
+    static readonly string OletusPolku = TiedostoPolku.Lahteet;
+    public static List<string> Suorita(string? polku = null)
     {
+        polku ??= TiedostoPolku.Lahteet;
+        
         Console.WriteLine("Hakusana: (tyhjä=kaikki)");
         string hakusana = Console.ReadLine() ?? "";
 
