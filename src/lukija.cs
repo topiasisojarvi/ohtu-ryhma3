@@ -3,7 +3,7 @@ using System.IO;
 
 public class Lukija
 {
-    const string OletusPolku = "../data/lahteet.txt";
+    const string OletusPolku = "../../../../data/lahteet.txt";
     public static List<string> Suorita(string polku = OletusPolku)
     {
         Console.WriteLine("Hakusana: (tyhjä=kaikki)");
