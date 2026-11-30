@@ -18,7 +18,7 @@ Lahteiden lukeminen tulostaa lahteet
     Should Contain    ${tulos.stdout}    No Silver Bullet
     Should Contain    ${tulos.stdout}    Refactoring
 
-"|" eivat nay tulosteessa
+"|" Eivat näy tulosteessa
     ${tulos}=    Run Process
     ...    dotnet
     ...    miniproji.dll

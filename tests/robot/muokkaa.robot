@@ -59,6 +59,22 @@ Virheellinen ID ei muuta lahdetta
     ${sisalto}=    Get File    ${DATA_FILE}
     Should Contain    ${sisalto}    1|Kirja|Vanha kirja|Vanha tekija|2020
 
+Lahteen tyypin tekijan ja vuoden muuttaminen onnistuu
+    ${syote}=    Set Variable
+    ...    M${\n}1${\n}Artikkeli${\n}${\n}Uusi tekija${\n}2024${\n}
+
+    ${tulos}=    Run Process
+    ...    dotnet
+    ...    ${DLL}
+    ...    stdin=${syote}
+    ...    cwd=${APP_DIR}
+
+    Should Be Equal As Integers    ${tulos.rc}    0
+    Should Contain    ${tulos.stdout}    Lähde päivitetty.
+
+    ${sisalto}=    Get File    ${DATA_FILE}
+    Should Contain    ${sisalto}    1|Artikkeli|Vanha kirja|Uusi tekija|2024
+
 *** Keywords ***
 Valmistele testiymparisto
     ${dll}=    Normalize Path
