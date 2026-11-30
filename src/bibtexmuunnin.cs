@@ -24,7 +24,9 @@ public class BibtexMuunnin
         }
 
         string InputTiedosto = args.Length > 0 ? args[0] : polku;
-        string OutputTiedosto = args.Length > 1 ? args[1] : "../../../../data/" + TiedostoNimi + ".bib";
+
+        string dataKansio = Path.GetDirectoryName(polku) ?? ".";
+        string OutputTiedosto = args.Length > 1 ? args[1] : Path.Combine(dataKansio, TiedostoNimi.Trim() + ".bib");
 
         var sb = new StringBuilder();
         // Lasketaan countilla muunnettujen lähteiden määrä.
