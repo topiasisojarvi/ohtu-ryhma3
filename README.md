@@ -22,4 +22,6 @@ Käynnistyttyään sovellus antaa ohjeet mahdollisista toimenpiteistä:
 
 - L = lue lähteet
 - Enter = lisää lähde
+- M = muokkaa lähdettä
 - P = poista lähde
+- C = muunna BibTeX-muotoon

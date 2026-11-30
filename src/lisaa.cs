@@ -1,5 +1,5 @@
 public class Lisaa{
-static string polku = "../../../../data/lahteet.txt";
+static string polku = "../data/lahteet.txt";
 public static void Suorita()
     {
         LisaaLahde(polku);

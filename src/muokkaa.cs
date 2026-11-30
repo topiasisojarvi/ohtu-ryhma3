@@ -1,8 +1,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
-using System.Security.Cryptography.X509Certificates;
 
 public class Muokkaa
 {
@@ -12,7 +10,7 @@ public class Muokkaa
     {
         MuokkaaLahde(polku);
     }
-
+    
     public static void MuokkaaLahde(string polku)
     {
         if (!File.Exists(polku))

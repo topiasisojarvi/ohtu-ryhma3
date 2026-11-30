@@ -20,3 +20,12 @@ jobs:
         run: dotnet build --no-restore -c Release
       - name: Run tests
         run: dotnet test --no-build -c Release --collect:"XPlat Code Coverage"
+        #robot testit
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install Robot Framework
+        run: pip install robotframework
+      - name: Run Robot tests
+        run: python -m robot -d tulokset tests/robot
