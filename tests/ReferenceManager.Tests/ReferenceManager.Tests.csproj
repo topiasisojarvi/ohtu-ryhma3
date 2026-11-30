@@ -24,4 +24,8 @@
     <Compile Include="../../src/lisaa.cs" Link="lisaa.cs" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\miniproji.csproj" />
+  </ItemGroup>
+
 </Project>
