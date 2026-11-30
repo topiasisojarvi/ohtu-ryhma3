@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.15.2 on win32)" generated="2026-11-30T19:35:24.832192" rpa="false" schemaversion="5">
+<suite id="s1" name="Poista" source="C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tests\robot\poista.robot">
+<test id="s1-t1" name="Lahteen Poistaminen Onnistuu" line="14">
+<kw name="Valmistele Testiymparisto" type="SETUP">
+<kw name="Normalize Path" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.861449" level="INFO">${dll} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<var>${dll}</var>
+<arg>C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll</arg>
+<doc>Normalizes the given path.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.861198" elapsed="0.000274"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-11-30T19:35:24.861746" level="INFO">${DLL} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<arg>${DLL}</arg>
+<arg>${dll}</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.861571" elapsed="0.000199"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.861962" level="INFO" html="true">File '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll&lt;/a&gt;' exists.</msg>
+<arg>${DLL}</arg>
+<doc>Fails unless the given `path` points to an existing file.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.861820" elapsed="0.000170"/>
+</kw>
+<kw name="Remove Directory" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.863510" level="INFO" html="true">Removed directory '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run&lt;/a&gt;'.</msg>
+<arg>${TEST_ROOT}</arg>
+<arg>recursive</arg>
+<doc>Removes the directory pointed to by the given `path`.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.862039" elapsed="0.001520"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.864919" level="INFO" html="true">Created directory '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\src\bin\Debug\net11.0"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\src\bin\Debug\net11.0&lt;/a&gt;'.</msg>
+<arg>${APP_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.863622" elapsed="0.001340"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.865365" level="INFO" html="true">Created directory '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\data"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\data&lt;/a&gt;'.</msg>
+<arg>${DATA_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.865019" elapsed="0.000389"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.865909" level="INFO" html="true">Created file '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\data\lahteet.txt"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\data\lahteet.txt&lt;/a&gt;'.</msg>
+<arg>${DATA_FILE}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020${\n}2|Artikkeli|Toinen lahde|Toinen tekija|2021${\n}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.865480" elapsed="0.000470"/>
+</kw>
+<status status="PASS" start="2026-11-30T19:35:24.860912" elapsed="0.005076"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-11-30T19:35:24.866209" level="INFO">${syote} = P
+1
+</msg>
+<var>${syote}</var>
+<arg>P${\n}1${\n}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.866051" elapsed="0.000174"/>
+</kw>
+<kw name="Run Process" owner="Process">
+<msg time="2026-11-30T19:35:24.866932" level="INFO">Starting process:
+dotnet "C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"</msg>
+<msg time="2026-11-30T19:35:24.871824" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-11-30T19:35:24.916136" level="INFO">Process completed.</msg>
+<msg time="2026-11-30T19:35:24.916282" level="INFO">${tulos} = &lt;result object with rc 0&gt;</msg>
+<var>${tulos}</var>
+<arg>dotnet</arg>
+<arg>${DLL}</arg>
+<arg>stdin=${syote}</arg>
+<arg>cwd=${APP_DIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.866304" elapsed="0.049992"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-11-30T19:35:24.916692" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${tulos.rc}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.916429" elapsed="0.000299"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>Lähde poistettu</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.916793" elapsed="0.000290"/>
+</kw>
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.917214" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\data\lahteet.txt"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\data\lahteet.txt&lt;/a&gt;'.</msg>
+<msg time="2026-11-30T19:35:24.918115" level="INFO">${sisalto} = 
+2|Artikkeli|Toinen lahde|Toinen tekija|2021
+
+</msg>
+<var>${sisalto}</var>
+<arg>${DATA_FILE}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.917148" elapsed="0.000994"/>
+</kw>
+<kw name="Should Not Contain" owner="BuiltIn">
+<arg>${sisalto}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020</arg>
+<doc>Fails if the `container` contains the `item`.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.918241" elapsed="0.000213"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${sisalto}</arg>
+<arg>2|Artikkeli|Toinen lahde|Toinen tekija|2021</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.918515" elapsed="0.000124"/>
+</kw>
+<status status="PASS" start="2026-11-30T19:35:24.860540" elapsed="0.058161"/>
+</test>
+<test id="s1-t2" name="Tyhja ID Ei Poista Lahdetta" line="30">
+<kw name="Valmistele Testiymparisto" type="SETUP">
+<kw name="Normalize Path" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.919280" level="INFO">${dll} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<var>${dll}</var>
+<arg>C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll</arg>
+<doc>Normalizes the given path.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.919179" elapsed="0.000115"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-11-30T19:35:24.919510" level="INFO">${DLL} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<arg>${DLL}</arg>
+<arg>${dll}</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.919368" elapsed="0.000161"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.919771" level="INFO" html="true">File '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll&lt;/a&gt;' exists.</msg>
+<arg>${DLL}</arg>
+<doc>Fails unless the given `path` points to an existing file.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.919572" elapsed="0.000249"/>
+</kw>
+<kw name="Remove Directory" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.920863" level="INFO" html="true">Removed directory '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run&lt;/a&gt;'.</msg>
+<arg>${TEST_ROOT}</arg>
+<arg>recursive</arg>
+<doc>Removes the directory pointed to by the given `path`.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.919890" elapsed="0.001014"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.922078" level="INFO" html="true">Created directory '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\src\bin\Debug\net11.0"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\src\bin\Debug\net11.0&lt;/a&gt;'.</msg>
+<arg>${APP_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.920962" elapsed="0.001158"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.922473" level="INFO" html="true">Created directory '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\data"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\data&lt;/a&gt;'.</msg>
+<arg>${DATA_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.922177" elapsed="0.000330"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.922956" level="INFO" html="true">Created file '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\data\lahteet.txt"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\data\lahteet.txt&lt;/a&gt;'.</msg>
+<arg>${DATA_FILE}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020${\n}2|Artikkeli|Toinen lahde|Toinen tekija|2021${\n}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.922569" elapsed="0.000424"/>
+</kw>
+<status status="PASS" start="2026-11-30T19:35:24.919056" elapsed="0.003980"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-11-30T19:35:24.923266" level="INFO">${syote} = P
+
+</msg>
+<var>${syote}</var>
+<arg>P${\n}${\n}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.923101" elapsed="0.000179"/>
+</kw>
+<kw name="Run Process" owner="Process">
+<msg time="2026-11-30T19:35:24.923874" level="INFO">Starting process:
+dotnet "C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"</msg>
+<msg time="2026-11-30T19:35:24.927110" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-11-30T19:35:24.969328" level="INFO">Process completed.</msg>
+<msg time="2026-11-30T19:35:24.969490" level="INFO">${tulos} = &lt;result object with rc 0&gt;</msg>
+<var>${tulos}</var>
+<arg>dotnet</arg>
+<arg>${DLL}</arg>
+<arg>stdin=${syote}</arg>
+<arg>cwd=${APP_DIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.923347" elapsed="0.046158"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-11-30T19:35:24.969941" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${tulos.rc}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.969646" elapsed="0.000333"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>Virheellinen syöte, mitään ei poistettu.</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.970047" elapsed="0.000181"/>
+</kw>
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2026-11-30T19:35:24.970369" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\data\lahteet.txt"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tulokset\robot-test-run\data\lahteet.txt&lt;/a&gt;'.</msg>
+<msg time="2026-11-30T19:35:24.971174" level="INFO">${sisalto} = 1|Kirja|Vanha kirja|Vanha tekija|2020
+2|Artikkeli|Toinen lahde|Toinen tekija|2021
+</msg>
+<var>${sisalto}</var>
+<arg>${DATA_FILE}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.970300" elapsed="0.000897"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${sisalto}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.971289" elapsed="0.000196"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${sisalto}</arg>
+<arg>2|Artikkeli|Toinen lahde|Toinen tekija|2021</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-11-30T19:35:24.971543" elapsed="0.000118"/>
+</kw>
+<status status="PASS" start="2026-11-30T19:35:24.918826" elapsed="0.052894"/>
+</test>
+<status status="PASS" start="2026-11-30T19:35:24.833087" elapsed="0.138857"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Poista" id="s1" pass="2" fail="0" skip="0">Poista</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
