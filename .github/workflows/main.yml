@@ -17,9 +17,9 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore
       - name: Build
-        run: dotnet build --no-restore -c Release
+        run: dotnet build tests/ReferenceManager.Tests/ReferenceManager.Tests.csproj --no-restore -c Release
       - name: Run tests
-        run: dotnet test --no-build -c Release --collect:"XPlat Code Coverage"
+        run: dotnet test tests/ReferenceManager.Tests/ReferenceManager.Tests.csproj --no-build -c Release --collect:"XPlat Code Coverage"
         #robot testit
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -27,5 +27,7 @@ jobs:
           python-version: "3.x"
       - name: Install Robot Framework
         run: pip install robotframework
+      - name: Build app for Robot tests
+        run: dotnet build src/miniproji.csproj --no-restore -c Debug
       - name: Run Robot tests
         run: python -m robot -d tulokset tests/robot
