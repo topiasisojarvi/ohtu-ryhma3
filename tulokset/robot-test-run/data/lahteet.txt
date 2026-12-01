@@ -1,2 +1,2 @@
 1|Kirja|Vanha kirja|Vanha tekija|2020
-2|Artikkeli|Toinen lahde|Toinen tekija|2021
+2|Kirja|Usean tekijan kirja|Matti Meikalainen, Liisa Virtanen|2024

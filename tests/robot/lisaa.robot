@@ -46,7 +46,7 @@ Uusi lahde saa seuraavan IDn
 
 Usean tekijan lisaaminen onnistuu
     ${syote}=    Set Variable
-    ...    ${\n}1${\n}Usean tekijan kirja${\n}Matti Meikalainen,Liisa Virtanen${\n}${\n}2024${\n}
+    ...    ${\n}1${\n}Usean tekijan kirja${\n}Matti Meikalainen${\n}Liisa Virtanen${\n}${\n}2024${\n}
 
     ${tulos}=    Run Process
     ...    dotnet
@@ -57,7 +57,7 @@ Usean tekijan lisaaminen onnistuu
     Should Be Equal As Integers    ${tulos.rc}    0
 
     ${sisalto}=    Get File    ${DATA_FILE}
-    Should Contain    ${sisalto}    2|Kirja|Usean tekijan kirja|Matti Meikalainen,Liisa Virtanen|2024
+    Should Contain    ${sisalto}    2|Kirja|Usean tekijan kirja|Matti Meikalainen, Liisa Virtanen|2024
 
 *** Keywords ***
 Valmistele testiymparisto
@@ -67,6 +67,7 @@ Valmistele testiymparisto
 
     File Should Exist    ${DLL}
 
+    Remove Directory    ${TEST_ROOT}    recursive
     Create Directory    ${APP_DIR}
     Create Directory    ${DATA_DIR}
 
