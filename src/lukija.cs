@@ -4,6 +4,14 @@ using System.IO;
 public class Lukija
 {
     const string OletusPolku = "../../../../data/lahteet.txt";
+
+    static string[] PilkoTagit(string teksti) =>
+            teksti
+                .Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Select(t => t.StartsWith("#") ? t : "#" + t)
+                .ToArray();
+
+    
     public static List<string> Suorita(string polku = OletusPolku)
     {
         Console.WriteLine("Hakusana: (tyhjä=kaikki)");
@@ -15,13 +23,14 @@ public class Lukija
         Console.WriteLine("Julkaisuvuosi vähintään (tyhjä=kaikki)");
         int.TryParse(Console.ReadLine(), out int minVuosi);
 
+        Console.WriteLine("Tagit (tyhjä=kaikki)");
+        string tagit = Console.ReadLine() ?? "";
+        string[] haettavatTagit = PilkoTagit(tagit);
 
         using StreamReader lukija = new StreamReader(polku);
-        string? rivi;
+        string? rivi;   
         
         List<string> suodatetut = new List<string> { };
-
-
 
         rivi = lukija.ReadLine();
         while (rivi != null)
@@ -34,11 +43,16 @@ public class Lukija
             }
 
             string[] osat = rivi.Split('|', StringSplitOptions.TrimEntries);
-            if (osat.Length < 5)
+            if (osat.Length < 6)
             {
                 rivi = lukija.ReadLine();
                 continue;
             }
+
+            string[] rivinTagit = PilkoTagit(osat[5]);
+
+            bool tagitOk = haettavatTagit.All(h =>
+            rivinTagit.Contains(h, StringComparer.OrdinalIgnoreCase));
 
             int.TryParse(osat[4], out int vuosi);
 
@@ -46,7 +60,7 @@ public class Lukija
             bool vuosiOk = vuosi >= minVuosi;
             bool sanaOk = string.IsNullOrEmpty(hakusana) || rivi.Contains(hakusana, StringComparison.OrdinalIgnoreCase);
 
-            if (tyyppiOk && vuosiOk && sanaOk)
+            if (tyyppiOk && vuosiOk && sanaOk && tagitOk)
             {
                 suodatetut.Add(rivi);
                 
@@ -54,6 +68,9 @@ public class Lukija
 
             rivi = lukija.ReadLine();
         }
+
+        
+
 
         if (suodatetut.Count == 0)
         {

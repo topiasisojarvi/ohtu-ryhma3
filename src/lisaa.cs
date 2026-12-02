@@ -28,7 +28,9 @@ public static void LisaaLahde(string polku)
 
         string vuosi = LueVuosi();
 
-        string line = string.Join("|", id, tyyppi, nimi, tekija, vuosi);
+        string tagit = haeTagit();
+
+        string line = string.Join("|", id, tyyppi, nimi, tekija, vuosi, tagit);
 
         File.AppendAllText(polku, line + Environment.NewLine);
     }
@@ -73,6 +75,20 @@ static string LueVuosi()
 
         Console.WriteLine("Anna kelvollinen vuosiluku.");
     }
+}
+
+private static string haeTagit()
+{
+    Console.WriteLine("Tagit (tyhjä rivi + enter lopettaa lisäämisen):");
+    var tagit = new List<string>();
+    while (true)
+    {
+        Console.Write($"Tagi {tagit.Count + 1}: ");
+        string t = ("#" + Console.ReadLine() ?? "").Trim();
+        if (t == "#") break;
+        tagit.Add(t);
+    }
+    return string.Join(", ", tagit);
 }
 private static string GetNextId(string path)
 {
