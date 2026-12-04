@@ -98,81 +98,152 @@ private static string GetNextId(string path)
     return (maxId + 1).ToString();
 }
 
-//doi.n avulla lähteen lisääminen //todo: muutkin kuin Crossref!, virhe tarkistukset
+
+//doi:n avulla lähteen lisääminen
 public static async Task LisaaDoi()
 {
     Console.Write("Anna DOI-tunniste: ");
-    string doi = Console.ReadLine() ?? "";
-    //"siistitään" DOi linkki
-    doi = doi.Replace("https://doi.org/", "").Trim();
+    string doi = (Console.ReadLine() ?? "").Trim();
 
-    //internet yhteys, luodaan Http-olio
+    //poistetaan etuliitteet (https://doi.org/, doi: jne.)
+    int alku = doi.IndexOf("10.");
+    if (alku < 0)
+    {
+        Console.WriteLine("Virheellinen DOI-tunniste.");
+        return;
+    }
+    doi = doi.Substring(alku);
+
+    //yhteys DOI-palveluun
     using HttpClient client = new HttpClient();
+    //tiedot json muodossa
+    client.DefaultRequestHeaders.Add("Accept", "application/vnd.citationstyles.csl+json");
 
     try
     {
-        string url = "https://api.crossref.org/works/" + doi;
+        //lähteen tiedot
+        string json = await client.GetStringAsync("https://doi.org/" + Uri.EscapeDataString(doi).Replace("%2F", "/"));
+        using JsonDocument dokumentti = JsonDocument.Parse(json);
+        JsonElement tiedot = dokumentti.RootElement;
 
-        //haetaan tiedot JSON muodossa
-        string json = await client.GetStringAsync(url);
-
-        JsonElement tiedot = JsonDocument.Parse(json).RootElement.GetProperty("message");
-
-        //lähteen nimi
-        string nimi = tiedot.GetProperty("title")[0].GetString() ?? "";
-
-        //kirjoittaja tai kirjoittajat
-        string kirjoittajat = "";
-        if (tiedot.TryGetProperty("author", out JsonElement authors))
+        //otsikko voi olla teksti tai lista
+        string nimi = "";
+        if (tiedot.TryGetProperty("title", out var otsikko))
         {
-            foreach (JsonElement author in authors.EnumerateArray())
-            {
-                if (kirjoittajat != "") 
-                kirjoittajat += ", ";
-                kirjoittajat += author.GetProperty("given").GetString() + " " + author.GetProperty("family").GetString();
-            }
+            if (otsikko.ValueKind == JsonValueKind.Array && otsikko.GetArrayLength() > 0)
+                nimi = Siisti(otsikko[0].GetString());
+            else if (otsikko.ValueKind == JsonValueKind.String)
+                nimi = Siisti(otsikko.GetString());
         }
 
+        //tekijät
+        var tekijat = new List<string>();
+        if (tiedot.TryGetProperty("author", out var authors))
+        {
+            foreach (var author in authors.EnumerateArray())
+            {
+                string t = Siisti(Kentta(author, "given") + " " + Kentta(author, "family"));
+                if (t == "") t = Siisti(Kentta(author, "literal"));
+                if (t == "") t = Siisti(Kentta(author, "name"));
+                if (t != "") tekijat.Add(t);
+            }
+        }
+        string kirjoittajat = string.Join(", ", tekijat);
+
         //julkaisuvuosi
-        string vuosi = tiedot.GetProperty("published").GetProperty("date-parts")[0][0].GetInt32().ToString();
+        string vuosi = "";
+        if (tiedot.TryGetProperty("issued", out var julkaistu) &&
+            julkaistu.TryGetProperty("date-parts", out var osat) &&
+            osat.GetArrayLength() > 0 && osat[0].GetArrayLength() > 0)
+        {
+            vuosi = osat[0][0].ToString();
+        }
 
-        //tyyppi
-        string tyyppi = tiedot.GetProperty("type").GetString() ?? "";
+        //Muutetaan mahdolliset palvelusta saadut tyypit omiksi tyypeiksi, = muu jos ei löydy meidän tyypeistä
+        string raaka = Kentta(tiedot, "type").ToLower();
+        string tyyppi = "Muu";
+        if (raaka.Contains("article")) tyyppi = "Artikkeli";
+        else if (raaka.Contains("book") || raaka == "chapter") tyyppi = "Kirja";
+        else if (raaka.Contains("web") || raaka.Contains("blog")) tyyppi = "Verkkosivu";
+        else if (raaka == "motion_picture") tyyppi = "Video";
 
-        //koitetaan etsiä sopiva tyyppi, Crossref ei omista tyyppiä "Video", joten ne valitettavasti menevät osioon "muu"
-        if (tyyppi.Contains("article"))
-        {tyyppi = "Artikkeli";}
-        else if (tyyppi.Contains("book"))
-        {tyyppi = "Kirja";}
-        else if (tyyppi.Contains("web") || tyyppi.Contains("blog"))
-        {tyyppi = "Verkkosivu";}
-        else
-        {tyyppi = "Muu";}
-        
         Console.WriteLine("\nNimi: " + nimi);
-        Console.WriteLine("\nTekijät: " + kirjoittajat);
-        Console.WriteLine("\nVuosi: " + vuosi);
-        Console.WriteLine("\nDOI: " + doi);
-        Console.WriteLine("\nHaluatko lisätä edellä olevan lähteen (y/n):");
-        
-        //kysely lähteen lisäämiseen
-        string valinta = Console.ReadLine() ?? "";
+        Console.WriteLine("Tekijät: " + kirjoittajat);
+        Console.WriteLine("Vuosi: " + vuosi);
+        Console.WriteLine("Tyyppi: " + tyyppi);
+        Console.WriteLine("DOI: " + doi);
+        Console.Write("\nHaluatko lisätä edellä olevan lähteen (y/n): ");
 
-        if (valinta != "y"){
+        if ((Console.ReadLine() ?? "").Trim().ToLower() != "y")
+        {
             Console.WriteLine("Lähteen lisääminen peruutettu.");
             return;
         }
-        
-        string id = GetNextId(polku);
-        string line = string.Join("|", id.Trim(), tyyppi, nimi, kirjoittajat, vuosi);
-        
-        File.AppendAllText(polku, line + Environment.NewLine);
+
+        //tallennettav rivi
+        string line = string.Join("|", GetNextId(polku), tyyppi, nimi, kirjoittajat, vuosi);
+
+        tallennaRivi(polku, line);
+        Console.WriteLine("Lähde on lisätty");
     }
-    catch
+    catch (Exception e)
     {
-        Console.WriteLine("Lähteen hakeminen epäonnistui.");
+        Console.WriteLine("Lähteen hakeminen epäonnistui: " + e.Message);
     }
 }
+
+
+//hakee json oliosta halutun tekstikentän
+private static string Kentta(JsonElement e, string avain)
+{
+    if (e.TryGetProperty(avain, out var arvo))
+    {
+        if (arvo.ValueKind == JsonValueKind.String)
+        {
+            return arvo.GetString() ?? "";
+        }
+    }
+
+    return "";
+}
+
+
+//Siivoaa ylimääräiset välit, sekä "|", koska käytämme niitä erottimina
+private static string Siisti(string? teksti)
+{
+    if (teksti == null)
+    {
+        teksti = "";
+    }
+
+    teksti = teksti.Replace("|", " ");
+
+    string[] sanat = teksti.Split(
+        (char[]?)null,StringSplitOptions.RemoveEmptyEntries
+    );
+
+    return string.Join(" ", sanat);
+}
+
+
+//tallentaa rivin ja varmistaa oikean rivinvaihdon
+private static void tallennaRivi(string polku, string line)
+    {
+    // Varmistetaan, että uusi lähde alkaa omalta riviltään
+    if (File.Exists(polku))
+    {
+        string sisalto = File.ReadAllText(polku);
+
+        if (sisalto.Length > 0 &&
+            !sisalto.EndsWith("\n") &&
+            !sisalto.EndsWith("\r"))
+        {
+            File.AppendAllText(polku, Environment.NewLine);
+        }
+    }
+
+    File.AppendAllText(polku, line + Environment.NewLine);
+    }
 
 
 }
