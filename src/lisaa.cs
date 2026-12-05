@@ -39,8 +39,9 @@ public static void LisaaLahde(string polku)
 
         Console.Write("Vuosiluku: ");
         string vuosi = LueVuosi();
+        string tagit = haeTagit();
 
-        string line = string.Join("|", id, tyyppi, nimi, tekija, vuosi);
+        string line = string.Join("|", id, tyyppi, nimi, tekija, vuosi, tagit);
 
         File.AppendAllText(polku, line + Environment.NewLine);
     }
@@ -84,6 +85,21 @@ static string LueVuosi()
         Console.WriteLine("Anna kelvollinen vuosiluku.");
     }
 }
+
+private static string haeTagit()
+{
+    Console.WriteLine("Tagit (tyhjä rivi + enter lopettaa lisäämisen):");
+    var tagit = new List<string>();
+    while (true)
+    {
+        Console.Write($"Tagi {tagit.Count + 1}: ");
+        string t = ("#" + Console.ReadLine() ?? "").Trim();
+        if (t == "#") break;
+        tagit.Add(t);
+    }
+    return string.Join(", ", tagit);
+}
+
 private static string GetNextId(string path)
 {
     if (!File.Exists(path)) return "1";
@@ -159,6 +175,14 @@ public static async Task LisaaDoi()
             vuosi = osat[0][0].ToString();
         }
 
+        //kysytään tägit
+        string tagit = "";
+        Console.Write("\nLisää tägejä t, tyhjä rivi jatkaa ohjelmaa: ");
+        if  (Console.ReadLine().Trim().ToLower() == "t")
+        {
+            tagit = haeTagit();
+        }
+
         //Muutetaan mahdolliset palvelusta saadut tyypit omiksi tyypeiksi, = muu jos ei löydy meidän tyypeistä
         string raaka = Kentta(tiedot, "type").ToLower();
         string tyyppi = "Muu";
@@ -172,16 +196,16 @@ public static async Task LisaaDoi()
         Console.WriteLine("Vuosi: " + vuosi);
         Console.WriteLine("Tyyppi: " + tyyppi);
         Console.WriteLine("DOI: " + doi);
-        Console.Write("\nHaluatko lisätä edellä olevan lähteen (y/n): ");
 
-        if ((Console.ReadLine() ?? "").Trim().ToLower() != "y")
+        Console.Write("\nHaluatko lisätä edellä olevan lähteen (y/n). (Voit muokata myöhemmin): ");
+
+        if ((Console.ReadLine() ?? "").Trim().ToLower() == "t")
         {
-            Console.WriteLine("Lähteen lisääminen peruutettu.");
-            return;
+            tagit = haeTagit();
         }
 
         //tallennettav rivi
-        string line = string.Join("|", GetNextId(polku), tyyppi, nimi, kirjoittajat, vuosi);
+        string line = string.Join("|", GetNextId(polku), tyyppi, nimi, kirjoittajat, vuosi, tagit);
 
         tallennaRivi(polku, line);
         Console.WriteLine("Lähde on lisätty");
@@ -228,22 +252,24 @@ private static string Siisti(string? teksti)
 
 //tallentaa rivin ja varmistaa oikean rivinvaihdon
 private static void tallennaRivi(string polku, string line)
-    {
-    // Varmistetaan, että uusi lähde alkaa omalta riviltään
-    if (File.Exists(polku))
-    {
-        string sisalto = File.ReadAllText(polku);
+{
+    string[] rivit = File.Exists(polku)
+        ? File.ReadAllLines(polku)
+        : Array.Empty<string>();
 
-        if (sisalto.Length > 0 &&
-            !sisalto.EndsWith("\n") &&
-            !sisalto.EndsWith("\r"))
+    using (StreamWriter kirjoittaja = new StreamWriter(polku))
+    {
+        foreach (string rivi in rivit)
         {
-            File.AppendAllText(polku, Environment.NewLine);
+            if (!string.IsNullOrWhiteSpace(rivi))
+            {
+                kirjoittaja.WriteLine(rivi);
+            }
         }
-    }
 
-    File.AppendAllText(polku, line + Environment.NewLine);
+        kirjoittaja.WriteLine(line);
     }
+}
 
 
 }
