@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Text.Json;
 //kirjastot lähteen DOI.llä lisäämiseen
 public class Lisaa{
-static string polku = "../data/lahteet.txt";
+public static string polku = "../data/lahteet.txt";
 public static async Task Suorita()
     {
         Console.WriteLine("1) Lisää lähteen tiedot itse");
@@ -178,7 +178,8 @@ public static async Task LisaaDoi()
         //kysytään tägit
         string tagit = "";
         Console.Write("\nLisää tägejä t, tyhjä rivi jatkaa ohjelmaa: ");
-        if  (Console.ReadLine().Trim().ToLower() == "t")
+        string? vastaus = Console.ReadLine();
+        if  (vastaus?.Trim().ToLower() == "t")
         {
             tagit = haeTagit();
         }
@@ -199,15 +200,16 @@ public static async Task LisaaDoi()
 
         Console.Write("\nHaluatko lisätä edellä olevan lähteen (y/n). (Voit muokata myöhemmin): ");
 
-        if ((Console.ReadLine() ?? "").Trim().ToLower() == "t")
+        if ((Console.ReadLine() ?? "").Trim().ToLower() != "y")
         {
-            tagit = haeTagit();
+            Console.WriteLine("Lähdettä ei lisätty.");
+            return;
         }
 
         //tallennettav rivi
         string line = string.Join("|", GetNextId(polku), tyyppi, nimi, kirjoittajat, vuosi, tagit);
 
-        tallennaRivi(polku, line);
+        File.AppendAllText(polku, line + Environment.NewLine);
         Console.WriteLine("Lähde on lisätty");
     }
     catch (Exception e)
