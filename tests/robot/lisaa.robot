@@ -58,6 +58,21 @@ Usean tekijan lisaaminen onnistuu
     ${sisalto}=    Get File    ${DATA_FILE}
     Should Contain    ${sisalto}    2|Kirja|Usean tekijan kirja|Matti Meikalainen, Liisa Virtanen|2024
 
+DOI-lahteen lisaaminen onnistuu
+    ${syote}=    Set Variable
+    ...    ${\n}2${\n}10.1038/nature12373${\n}${\n}t${\n}${\n}
+
+    ${tulos}=    Run Process
+    ...    dotnet
+    ...    ${DLL}
+    ...    stdin=${syote}
+    ...    cwd=${APP_DIR}
+
+    Should Be Equal As Integers    ${tulos.rc}    0
+
+    ${sisalto}=    Get File    ${DATA_FILE}
+    Should Contain    ${sisalto}    2|
+
 *** Keywords ***
 Valmistele testiymparisto
     ${dll}=    Normalize Path
