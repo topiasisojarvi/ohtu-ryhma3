@@ -1,0 +1,692 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.15.2 on win32)" generated="2026-12-11T13:18:23.681191" rpa="false" schemaversion="5">
+<suite id="s1" name="Robot" source="C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tests\robot">
+<suite id="s1-s1" name="Haku" source="C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tests\robot\haku.robot">
+<test id="s1-s1-t1" name="Lahteiden lukeminen tulostaa lahteet" line="9">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-11T13:18:23.708788" level="INFO">Starting process:
+dotnet miniproji.dll</msg>
+<msg time="2026-12-11T13:18:23.712765" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-11T13:18:23.756134" level="INFO">Process completed.</msg>
+<msg time="2026-12-11T13:18:23.756280" level="INFO">${tulos} = &lt;result object with rc 0&gt;</msg>
+<var>${tulos}</var>
+<arg>dotnet</arg>
+<arg>miniproji.dll</arg>
+<arg>stdin=L</arg>
+<arg>cwd=${APP_DIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.708085" elapsed="0.048211"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-11T13:18:23.756738" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${tulos.rc}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.756453" elapsed="0.000325"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>Clean Code</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.756851" elapsed="0.000253"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>No Silver Bullet</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.757168" elapsed="0.000160"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>Refactoring</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.757384" elapsed="0.000137"/>
+</kw>
+<status status="PASS" start="2026-12-11T13:18:23.707659" elapsed="0.049923"/>
+</test>
+<test id="s1-s1-t2" name="&quot;|&quot; Eivat näy tulosteessa" line="21">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-11T13:18:23.758598" level="INFO">Starting process:
+dotnet miniproji.dll</msg>
+<msg time="2026-12-11T13:18:23.760738" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-11T13:18:23.803371" level="INFO">Process completed.</msg>
+<msg time="2026-12-11T13:18:23.803507" level="INFO">${tulos} = &lt;result object with rc 0&gt;</msg>
+<var>${tulos}</var>
+<arg>dotnet</arg>
+<arg>miniproji.dll</arg>
+<arg>stdin=L</arg>
+<arg>cwd=${APP_DIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.757998" elapsed="0.045523"/>
+</kw>
+<kw name="Should Not Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>|</arg>
+<doc>Fails if the `container` contains the `item`.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.803634" elapsed="0.000294"/>
+</kw>
+<status status="PASS" start="2026-12-11T13:18:23.757708" elapsed="0.046288"/>
+</test>
+<status status="PASS" start="2026-12-11T13:18:23.704163" elapsed="0.100049"/>
+</suite>
+<suite id="s1-s2" name="Lisaa" source="C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tests\robot\lisaa.robot">
+<test id="s1-s2-t1" name="Lahteen lisaaminen onnistuu" line="14">
+<kw name="Valmistele testiymparisto" type="SETUP">
+<kw name="Normalize Path" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.811572" level="INFO">${dll} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<var>${dll}</var>
+<arg>C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll</arg>
+<doc>Normalizes the given path.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.811461" elapsed="0.000127"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-12-11T13:18:23.811832" level="INFO">${DLL} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<arg>${DLL}</arg>
+<arg>${dll}</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.811675" elapsed="0.000179"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.812039" level="INFO" html="true">File '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll&lt;/a&gt;' exists.</msg>
+<arg>${DLL}</arg>
+<doc>Fails unless the given `path` points to an existing file.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.811900" elapsed="0.000167"/>
+</kw>
+<kw name="Remove Directory" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.812620" level="FAIL">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</msg>
+<arg>${TEST_ROOT}</arg>
+<arg>recursive</arg>
+<doc>Removes the directory pointed to by the given `path`.</doc>
+<status status="FAIL" start="2026-12-11T13:18:23.812115" elapsed="0.009780">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${APP_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.821973" elapsed="0.000013"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${DATA_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.822025" elapsed="0.000008"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<arg>${DATA_FILE}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020|${\n}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.822076" elapsed="0.000007"/>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.811289" elapsed="0.010853">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.811048" elapsed="0.011164">Setup failed:
+PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</test>
+<test id="s1-s2-t2" name="Uusi lahde saa seuraavan IDn" line="30">
+<kw name="Valmistele testiymparisto" type="SETUP">
+<kw name="Normalize Path" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.822689" level="INFO">${dll} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<var>${dll}</var>
+<arg>C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll</arg>
+<doc>Normalizes the given path.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.822589" elapsed="0.000113"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-12-11T13:18:23.822914" level="INFO">${DLL} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<arg>${DLL}</arg>
+<arg>${dll}</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.822772" elapsed="0.000161"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.823122" level="INFO" html="true">File '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll&lt;/a&gt;' exists.</msg>
+<arg>${DLL}</arg>
+<doc>Fails unless the given `path` points to an existing file.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.822988" elapsed="0.000163"/>
+</kw>
+<kw name="Remove Directory" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.823678" level="FAIL">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</msg>
+<arg>${TEST_ROOT}</arg>
+<arg>recursive</arg>
+<doc>Removes the directory pointed to by the given `path`.</doc>
+<status status="FAIL" start="2026-12-11T13:18:23.823200" elapsed="0.000777">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${APP_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.824042" elapsed="0.000011"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${DATA_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.824089" elapsed="0.000008"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<arg>${DATA_FILE}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020|${\n}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.824140" elapsed="0.000007"/>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.822470" elapsed="0.001724">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.822311" elapsed="0.001942">Setup failed:
+PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</test>
+<test id="s1-s2-t3" name="Usean tekijan lisaaminen onnistuu" line="46">
+<kw name="Valmistele testiymparisto" type="SETUP">
+<kw name="Normalize Path" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.824692" level="INFO">${dll} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<var>${dll}</var>
+<arg>C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll</arg>
+<doc>Normalizes the given path.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.824592" elapsed="0.000113"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-12-11T13:18:23.824908" level="INFO">${DLL} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<arg>${DLL}</arg>
+<arg>${dll}</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.824773" elapsed="0.000154"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.825089" level="INFO" html="true">File '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll&lt;/a&gt;' exists.</msg>
+<arg>${DLL}</arg>
+<doc>Fails unless the given `path` points to an existing file.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.824968" elapsed="0.000148"/>
+</kw>
+<kw name="Remove Directory" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.825573" level="FAIL">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</msg>
+<arg>${TEST_ROOT}</arg>
+<arg>recursive</arg>
+<doc>Removes the directory pointed to by the given `path`.</doc>
+<status status="FAIL" start="2026-12-11T13:18:23.825159" elapsed="0.000696">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${APP_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.825916" elapsed="0.000011"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${DATA_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.825964" elapsed="0.000007"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<arg>${DATA_FILE}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020|${\n}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.826011" elapsed="0.000007"/>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.824482" elapsed="0.001575">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.824342" elapsed="0.001767">Setup failed:
+PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</test>
+<status status="FAIL" start="2026-12-11T13:18:23.804361" elapsed="0.021871"/>
+</suite>
+<suite id="s1-s3" name="Muokkaa" source="C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tests\robot\muokkaa.robot">
+<test id="s1-s3-t1" name="Lahteen nimen muuttaminen onnistuu" line="15">
+<kw name="Valmistele testiymparisto" type="SETUP">
+<kw name="Normalize Path" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.827772" level="INFO">${dll} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<var>${dll}</var>
+<arg>C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll</arg>
+<doc>Normalizes the given path.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.827677" elapsed="0.000117"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-12-11T13:18:23.827995" level="INFO">${DLL} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<arg>${DLL}</arg>
+<arg>${dll}</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.827864" elapsed="0.000150"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.828200" level="INFO" html="true">File '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll&lt;/a&gt;' exists.</msg>
+<arg>${DLL}</arg>
+<doc>Fails unless the given `path` points to an existing file.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.828055" elapsed="0.000175"/>
+</kw>
+<kw name="Remove Directory" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.828733" level="FAIL">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</msg>
+<arg>${TEST_ROOT}</arg>
+<arg>recursive</arg>
+<doc>Removes the directory pointed to by the given `path`.</doc>
+<status status="FAIL" start="2026-12-11T13:18:23.828290" elapsed="0.000721">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${APP_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.829074" elapsed="0.000010"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${DATA_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.829120" elapsed="0.000007"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<arg>${DATA_FILE}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020${\n}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.829167" elapsed="0.000007"/>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.827566" elapsed="0.001650">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.827412" elapsed="0.001857">Setup failed:
+PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</test>
+<test id="s1-s3-t2" name="Tyhjat kentat sailyttavat vanhat tiedot" line="31">
+<kw name="Valmistele testiymparisto" type="SETUP">
+<kw name="Normalize Path" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.829953" level="INFO">${dll} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<var>${dll}</var>
+<arg>C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll</arg>
+<doc>Normalizes the given path.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.829852" elapsed="0.000115"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-12-11T13:18:23.830202" level="INFO">${DLL} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<arg>${DLL}</arg>
+<arg>${dll}</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.830038" elapsed="0.000197"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.830445" level="INFO" html="true">File '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll&lt;/a&gt;' exists.</msg>
+<arg>${DLL}</arg>
+<doc>Fails unless the given `path` points to an existing file.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.830291" elapsed="0.000183"/>
+</kw>
+<kw name="Remove Directory" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.830969" level="FAIL">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</msg>
+<arg>${TEST_ROOT}</arg>
+<arg>recursive</arg>
+<doc>Removes the directory pointed to by the given `path`.</doc>
+<status status="FAIL" start="2026-12-11T13:18:23.830526" elapsed="0.000720">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${APP_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.831309" elapsed="0.000011"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${DATA_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.831354" elapsed="0.000007"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<arg>${DATA_FILE}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020${\n}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.831401" elapsed="0.000007"/>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.829731" elapsed="0.001717">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.829403" elapsed="0.002095">Setup failed:
+PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</test>
+<test id="s1-s3-t3" name="Virheellinen ID ei muuta lahdetta" line="46">
+<kw name="Valmistele testiymparisto" type="SETUP">
+<kw name="Normalize Path" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.831959" level="INFO">${dll} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<var>${dll}</var>
+<arg>C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll</arg>
+<doc>Normalizes the given path.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.831829" elapsed="0.000144"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-12-11T13:18:23.832174" level="INFO">${DLL} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<arg>${DLL}</arg>
+<arg>${dll}</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.832042" elapsed="0.000150"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.832359" level="INFO" html="true">File '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll&lt;/a&gt;' exists.</msg>
+<arg>${DLL}</arg>
+<doc>Fails unless the given `path` points to an existing file.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.832233" elapsed="0.000153"/>
+</kw>
+<kw name="Remove Directory" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.832829" level="FAIL">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</msg>
+<arg>${TEST_ROOT}</arg>
+<arg>recursive</arg>
+<doc>Removes the directory pointed to by the given `path`.</doc>
+<status status="FAIL" start="2026-12-11T13:18:23.832429" elapsed="0.000914">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${APP_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.833408" elapsed="0.000022"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${DATA_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.833468" elapsed="0.000008"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<arg>${DATA_FILE}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020${\n}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.833517" elapsed="0.000007"/>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.831725" elapsed="0.001840">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.831586" elapsed="0.002031">Setup failed:
+PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</test>
+<test id="s1-s3-t4" name="Lahteen tyypin tekijan ja vuoden muuttaminen onnistuu" line="62">
+<kw name="Valmistele testiymparisto" type="SETUP">
+<kw name="Normalize Path" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.834086" level="INFO">${dll} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<var>${dll}</var>
+<arg>C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll</arg>
+<doc>Normalizes the given path.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.833972" elapsed="0.000128"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-12-11T13:18:23.834302" level="INFO">${DLL} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<arg>${DLL}</arg>
+<arg>${dll}</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.834168" elapsed="0.000152"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.834487" level="INFO" html="true">File '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll&lt;/a&gt;' exists.</msg>
+<arg>${DLL}</arg>
+<doc>Fails unless the given `path` points to an existing file.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.834360" elapsed="0.000152"/>
+</kw>
+<kw name="Remove Directory" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:23.834947" level="FAIL">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</msg>
+<arg>${TEST_ROOT}</arg>
+<arg>recursive</arg>
+<doc>Removes the directory pointed to by the given `path`.</doc>
+<status status="FAIL" start="2026-12-11T13:18:23.834554" elapsed="0.000657">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${APP_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.835272" elapsed="0.000012"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${DATA_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.835319" elapsed="0.000008"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<arg>${DATA_FILE}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020${\n}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:23.835369" elapsed="0.000007"/>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.833842" elapsed="0.001572">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:23.833697" elapsed="0.001769">Setup failed:
+PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</test>
+<status status="FAIL" start="2026-12-11T13:18:23.826353" elapsed="0.009232"/>
+</suite>
+<suite id="s1-s4" name="Ohjelma" source="C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tests\robot\ohjelma.robot">
+<test id="s1-s4-t1" name="Ohjelma kaynnistyy ja nayttaa valikon" line="9">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-11T13:18:23.837295" level="INFO">Starting process:
+dotnet miniproji.dll</msg>
+<msg time="2026-12-11T13:18:23.839594" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-11T13:18:23.883338" level="INFO">Process completed.</msg>
+<msg time="2026-12-11T13:18:23.883467" level="INFO">${tulos} = &lt;result object with rc 0&gt;</msg>
+<var>${tulos}</var>
+<arg>dotnet</arg>
+<arg>miniproji.dll</arg>
+<arg>stdin=L</arg>
+<arg>cwd=${APP_DIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.836693" elapsed="0.046788"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-11T13:18:23.883845" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${tulos.rc}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.883594" elapsed="0.000285"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>Ohjelma käynnistyy</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.883943" elapsed="0.000163"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>Valitse toiminto</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.884163" elapsed="0.000137"/>
+</kw>
+<status status="PASS" start="2026-12-11T13:18:23.836552" elapsed="0.047802"/>
+</test>
+<test id="s1-s4-t2" name="L valinta nayttaa nahteet" line="20">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-11T13:18:23.885250" level="INFO">Starting process:
+dotnet miniproji.dll</msg>
+<msg time="2026-12-11T13:18:23.887418" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-11T13:18:23.933128" level="INFO">Process completed.</msg>
+<msg time="2026-12-11T13:18:23.933258" level="INFO">${tulos} = &lt;result object with rc 0&gt;</msg>
+<var>${tulos}</var>
+<arg>dotnet</arg>
+<arg>miniproji.dll</arg>
+<arg>stdin=L</arg>
+<arg>cwd=${APP_DIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.884616" elapsed="0.048656"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>Clean Code</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.933389" elapsed="0.000285"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>No Silver Bullet</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.933742" elapsed="0.000147"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>Refactoring</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.933965" elapsed="0.000146"/>
+</kw>
+<kw name="Should Not Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>|</arg>
+<doc>Fails if the `container` contains the `item`.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.934170" elapsed="0.000146"/>
+</kw>
+<status status="PASS" start="2026-12-11T13:18:23.884455" elapsed="0.049915"/>
+</test>
+<test id="s1-s4-t3" name="M valinta nayttaa muokattavat lahteet" line="32">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-11T13:18:23.935274" level="INFO">Starting process:
+dotnet miniproji.dll</msg>
+<msg time="2026-12-11T13:18:23.939034" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-11T13:18:23.983271" level="INFO">Process completed.</msg>
+<msg time="2026-12-11T13:18:23.983398" level="INFO">${tulos} = &lt;result object with rc 0&gt;</msg>
+<var>${tulos}</var>
+<arg>dotnet</arg>
+<arg>miniproji.dll</arg>
+<arg>stdin=M</arg>
+<arg>cwd=${APP_DIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.934627" elapsed="0.048785"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>Valitse muokattavan lähteen ID:</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.983528" elapsed="0.000282"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>Clean Code</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.983882" elapsed="0.000155"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>Annettua ID:tä ei löytynyt.</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.984094" elapsed="0.000137"/>
+</kw>
+<status status="PASS" start="2026-12-11T13:18:23.934466" elapsed="0.049820"/>
+</test>
+<test id="s1-s4-t4" name="P valinta nayttaa poistettavat lahteet" line="43">
+<kw name="Run Process" owner="Process">
+<msg time="2026-12-11T13:18:23.985206" level="INFO">Starting process:
+dotnet miniproji.dll</msg>
+<msg time="2026-12-11T13:18:23.987605" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-12-11T13:18:24.032865" level="INFO">Process completed.</msg>
+<msg time="2026-12-11T13:18:24.032991" level="INFO">${tulos} = &lt;result object with rc 0&gt;</msg>
+<var>${tulos}</var>
+<arg>dotnet</arg>
+<arg>miniproji.dll</arg>
+<arg>stdin=P</arg>
+<arg>cwd=${APP_DIR}</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-12-11T13:18:23.984545" elapsed="0.048460"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${tulos.stdout}</arg>
+<arg>Valitse poistettava lähde:</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T13:18:24.033119" elapsed="0.000278"/>
+</kw>
+<status status="PASS" start="2026-12-11T13:18:23.984384" elapsed="0.049073"/>
+</test>
+<status status="PASS" start="2026-12-11T13:18:23.835701" elapsed="0.197892"/>
+</suite>
+<suite id="s1-s5" name="Poista" source="C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\tests\robot\poista.robot">
+<test id="s1-s5-t1" name="Lahteen poistaminen onnistuu" line="14">
+<kw name="Valmistele testiymparisto" type="SETUP">
+<kw name="Normalize Path" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:24.035568" level="INFO">${dll} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<var>${dll}</var>
+<arg>C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll</arg>
+<doc>Normalizes the given path.</doc>
+<status status="PASS" start="2026-12-11T13:18:24.035459" elapsed="0.000126"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-12-11T13:18:24.035809" level="INFO">${DLL} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<arg>${DLL}</arg>
+<arg>${dll}</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-12-11T13:18:24.035662" elapsed="0.000167"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:24.036007" level="INFO" html="true">File '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll&lt;/a&gt;' exists.</msg>
+<arg>${DLL}</arg>
+<doc>Fails unless the given `path` points to an existing file.</doc>
+<status status="PASS" start="2026-12-11T13:18:24.035876" elapsed="0.000158"/>
+</kw>
+<kw name="Remove Directory" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:24.036556" level="FAIL">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</msg>
+<arg>${TEST_ROOT}</arg>
+<arg>recursive</arg>
+<doc>Removes the directory pointed to by the given `path`.</doc>
+<status status="FAIL" start="2026-12-11T13:18:24.036085" elapsed="0.000793">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${APP_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:24.036952" elapsed="0.000013"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${DATA_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:24.037001" elapsed="0.000007"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<arg>${DATA_FILE}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020${\n}2|Artikkeli|Toinen lahde|Toinen tekija|2021${\n}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:24.037052" elapsed="0.000007"/>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:24.035330" elapsed="0.001776">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:24.035137" elapsed="0.002028">Setup failed:
+PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</test>
+<test id="s1-s5-t2" name="Tyhja ID ei poista lahdetta" line="30">
+<kw name="Valmistele testiymparisto" type="SETUP">
+<kw name="Normalize Path" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:24.037620" level="INFO">${dll} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<var>${dll}</var>
+<arg>C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll</arg>
+<doc>Normalizes the given path.</doc>
+<status status="PASS" start="2026-12-11T13:18:24.037519" elapsed="0.000114"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-12-11T13:18:24.037843" level="INFO">${DLL} = C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll</msg>
+<arg>${DLL}</arg>
+<arg>${dll}</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-12-11T13:18:24.037703" elapsed="0.000158"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:24.038046" level="INFO" html="true">File '&lt;a href="file://C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll"&gt;C:\Users\Miikka Niemi\kurssit\ohjMini\ohtu-ryhma3\src\bin\Debug\net11.0\miniproji.dll&lt;/a&gt;' exists.</msg>
+<arg>${DLL}</arg>
+<doc>Fails unless the given `path` points to an existing file.</doc>
+<status status="PASS" start="2026-12-11T13:18:24.037917" elapsed="0.000156"/>
+</kw>
+<kw name="Remove Directory" owner="OperatingSystem">
+<msg time="2026-12-11T13:18:24.038562" level="FAIL">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</msg>
+<arg>${TEST_ROOT}</arg>
+<arg>recursive</arg>
+<doc>Removes the directory pointed to by the given `path`.</doc>
+<status status="FAIL" start="2026-12-11T13:18:24.038123" elapsed="0.000722">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${APP_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:24.038907" elapsed="0.000010"/>
+</kw>
+<kw name="Create Directory" owner="OperatingSystem">
+<arg>${DATA_DIR}</arg>
+<doc>Creates the specified directory.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:24.038952" elapsed="0.000007"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<arg>${DATA_FILE}</arg>
+<arg>1|Kirja|Vanha kirja|Vanha tekija|2020${\n}2|Artikkeli|Toinen lahde|Toinen tekija|2021${\n}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="NOT RUN" start="2026-12-11T13:18:24.038999" elapsed="0.000007"/>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:24.037410" elapsed="0.001638">PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</kw>
+<status status="FAIL" start="2026-12-11T13:18:24.037259" elapsed="0.001841">Setup failed:
+PermissionError: [WinError 32] Prosessi ei voi käyttää tiedostoa, koska se on toisen prosessin käytössä: 'C:\\Users\\Miikka Niemi\\kurssit\\ohjMini\\ohtu-ryhma3\\tests\\robot\\robot-test-run\\src\\bin\\Debug\\net11.0'</status>
+</test>
+<status status="FAIL" start="2026-12-11T13:18:24.033724" elapsed="0.005494"/>
+</suite>
+<status status="FAIL" start="2026-12-11T13:18:23.682143" elapsed="0.357226"/>
+</suite>
+<statistics>
+<total>
+<stat pass="6" fail="9" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Robot" id="s1" pass="6" fail="9" skip="0">Robot</stat>
+<stat name="Haku" id="s1-s1" pass="2" fail="0" skip="0">Robot.Haku</stat>
+<stat name="Lisaa" id="s1-s2" pass="0" fail="3" skip="0">Robot.Lisaa</stat>
+<stat name="Muokkaa" id="s1-s3" pass="0" fail="4" skip="0">Robot.Muokkaa</stat>
+<stat name="Ohjelma" id="s1-s4" pass="4" fail="0" skip="0">Robot.Ohjelma</stat>
+<stat name="Poista" id="s1-s5" pass="0" fail="2" skip="0">Robot.Poista</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
