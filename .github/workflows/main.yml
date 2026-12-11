@@ -31,3 +31,10 @@ jobs:
         run: dotnet build src/miniproji.csproj --no-restore -c Debug
       - name: Run Robot tests
         run: python -m robot -d tulokset tests/robot
+      - name: Coverage report
+        run: uv run coverage xml
+      - name: Coverage report to Codecov
+        uses: codecov/codecov-action@v5
+        env:
+         CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
