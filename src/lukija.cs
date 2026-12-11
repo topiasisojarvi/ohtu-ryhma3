@@ -19,6 +19,7 @@ public class Lukija
         using StreamReader lukija = new StreamReader(polku);
         string? rivi;
         
+        
         List<string> suodatetut = new List<string> { };
 
 
