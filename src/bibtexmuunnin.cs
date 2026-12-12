@@ -3,7 +3,7 @@ using System.IO;
 using System.Text;
 public class BibtexMuunnin
 {
-    static string polku = "../../../../data/lahteet.txt";
+    static string polku = "../data/lahteet.txt";
     // Parametriton Suorita-metodi kutsuu parametrillista Suorita-metodia, joka suorittaa varsinaisen muunnoksen.
     public static void Suorita()
     {

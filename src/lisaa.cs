@@ -2,9 +2,8 @@ using System.Net.Http;
 using System.Text.Json;
 //kirjastot lähteen DOI.llä lisäämiseen
 public class Lisaa{
-
-public static string polku = "../../../../data/lahteet.txt";
-public static async Task Suorita()
+static string polku = "../data/lahteet.txt";
+public static void Suorita()
     {
         Console.WriteLine("1) Lisää lähteen tiedot itse");
         Console.WriteLine("2) Lisää lähde DOI-tunnisteella");
