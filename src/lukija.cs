@@ -19,8 +19,8 @@ public class Lukija
 
         using StreamReader lukija = new StreamReader(polku);
         string? rivi;
-        
-        
+
+
         List<string> suodatetut = new List<string> { };
 
 
@@ -51,7 +51,7 @@ public class Lukija
             if (tyyppiOk && vuosiOk && sanaOk)
             {
                 suodatetut.Add(rivi);
-                
+
             }
 
             rivi = lukija.ReadLine();
@@ -64,14 +64,16 @@ public class Lukija
         }
 
         suodatetut = suodatetut
-         .OrderBy(r => {
-        string tekija = r.Split('|', StringSplitOptions.TrimEntries)[3]; 
-        string[] nimenOsat = tekija.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        return nimenOsat.Length > 0 ? nimenOsat[^1] : "";
-        }, StringComparer.CurrentCultureIgnoreCase)
-        .ToList();
+        .OrderBy(r =>
+     {
+         string tekijatKentta = r.Split('|', StringSplitOptions.TrimEntries)[3];
+         string ekaTekija = tekijatKentta.Split(',', StringSplitOptions.TrimEntries)[0];
+         string[] nimenOsat = ekaTekija.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+         return nimenOsat.Length > 0 ? nimenOsat[^1] : "";
+     }, StringComparer.CurrentCultureIgnoreCase)
+     .ToList();
 
-        
+
         foreach (string lahde in suodatetut)
         {
             Console.WriteLine(lahde.Replace("|", " "));
