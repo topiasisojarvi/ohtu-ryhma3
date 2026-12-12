@@ -1,9 +1,10 @@
 using System;
 using System.IO;
+using System.Linq;
 
 public class Lukija
 {
-    const string OletusPolku = "../../../../data/lahteet.txt";
+    const string OletusPolku = "../data/lahteet.txt";
     public static List<string> Suorita(string polku = OletusPolku)
     {
         Console.WriteLine("Hakusana: (tyhjä=kaikki)");
@@ -18,7 +19,8 @@ public class Lukija
 
         using StreamReader lukija = new StreamReader(polku);
         string? rivi;
-        
+
+
         List<string> suodatetut = new List<string> { };
 
 
@@ -49,7 +51,7 @@ public class Lukija
             if (tyyppiOk && vuosiOk && sanaOk)
             {
                 suodatetut.Add(rivi);
-                
+
             }
 
             rivi = lukija.ReadLine();
@@ -61,7 +63,17 @@ public class Lukija
             Console.WriteLine("Tiedosto on tyhjä tai hakuehdoilla ei löytynyt yhtäkään lähdettä");
         }
 
-        suodatetut.Sort();
+        suodatetut = suodatetut
+        .OrderBy(r =>
+     {
+         string tekijatKentta = r.Split('|', StringSplitOptions.TrimEntries)[3];
+         string ekaTekija = tekijatKentta.Split(',', StringSplitOptions.TrimEntries)[0];
+         string[] nimenOsat = ekaTekija.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+         return nimenOsat.Length > 0 ? nimenOsat[^1] : "";
+     }, StringComparer.CurrentCultureIgnoreCase)
+     .ToList();
+
+
         foreach (string lahde in suodatetut)
         {
             Console.WriteLine(lahde.Replace("|", " "));
