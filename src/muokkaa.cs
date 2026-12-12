@@ -74,12 +74,18 @@ public class Muokkaa
 
     public static int EtsiRiviIndeksiIdlla(string[] rivit, string id)
     {
-        if (string.IsNullOrWhiteSpace(id)) return -1;
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return -1;
+        }
 
         for (int i = 0; i < rivit.Length; i++)
         {
             string rivi = rivit[i];
-            if (rivi.TrimStart().StartsWith(";") || !rivi.Contains('|')) continue;
+            if (rivi.TrimStart().StartsWith(";") || !rivi.Contains('|'))
+            {
+                continue;
+            }
 
             string riviId = rivi.Split('|')[0].Trim();
             if (riviId == id.Trim())

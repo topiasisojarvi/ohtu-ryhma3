@@ -105,7 +105,9 @@ public class MuokkaaTestit
         string tiedosto = Path.Combine(kansio, "lahteet.txt");
 
         if (alkuRivit != null)
+        {
             File.WriteAllLines(tiedosto, alkuRivit);
+        }
 
         TextReader vanhaSyote = Console.In;
         TextWriter vanhaTulostus = Console.Out;

@@ -33,10 +33,16 @@ public class BibtexMuunnin
         // Luetaan syötetiedosto, jaotellaan rivit osiin "|" merkin perusteella ja kirjoitetaan ne BibTeX-muotoon tulostetiedostoon.
         foreach (var line in File.ReadLines(InputTiedosto))
         {
-            if (line.StartsWith(";") || !line.Contains('|')) continue;
+            if (line.StartsWith(";") || !line.Contains('|'))
+            {
+                continue;
+            }
 
             var parts = line.Split('|');
-            if (parts.Length < 5) continue;
+            if (parts.Length < 5)
+            {
+                continue;
+            }
 
             string id = parts[0];
             string tyyppi = parts[1];

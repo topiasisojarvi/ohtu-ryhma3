@@ -31,7 +31,11 @@ public static void LisaaLahde(string polku)
         {
             Console.Write($"Tekijä {tekijat.Count + 1}: ");
             string t = (Console.ReadLine() ?? "").Trim();
-            if (t == "") break;
+            if (t == "")
+            {
+                break;
+            }
+
             tekijat.Add(t);
         }
         string tekija = string.Join(", ", tekijat);
@@ -58,9 +62,12 @@ static string ValitseTyyppi()
         Console.Write("Valinta: ");
 
         string? syote = Console.ReadLine();
-        if (syote == null) throw new EndOfStreamException("Syöte loppui.");
+        if (syote == null)
+            {
+                throw new EndOfStreamException("Syöte loppui.");
+            }
 
-        if (int.TryParse(syote, out int valinta) && valinta >= 1 && valinta <= Tyypit.Length)
+            if (int.TryParse(syote, out int valinta) && valinta >= 1 && valinta <= Tyypit.Length)
         {
             return Tyypit[valinta - 1];
         }
@@ -75,9 +82,12 @@ static string LueVuosi()
     {
         Console.Write("Vuosiluku: ");
         string? syote = Console.ReadLine();
-        if (syote == null) throw new EndOfStreamException("Syöte loppui.");
+        if (syote == null)
+            {
+                throw new EndOfStreamException("Syöte loppui.");
+            }
 
-        if (int.TryParse(syote, out int vuosi) && vuosi >= 1 && vuosi <= DateTime.Now.Year)
+            if (int.TryParse(syote, out int vuosi) && vuosi >= 1 && vuosi <= DateTime.Now.Year)
         {
             return vuosi.ToString();
         }
@@ -94,17 +104,24 @@ private static string haeTagit()
     {
         Console.Write($"Tagi {tagit.Count + 1}: ");
         string t = ("#" + Console.ReadLine() ?? "").Trim();
-        if (t == "#") break;
-        tagit.Add(t);
+        if (t == "#")
+            {
+                break;
+            }
+
+            tagit.Add(t);
     }
     return string.Join(", ", tagit);
 }
 
 private static string GetNextId(string path)
 {
-    if (!File.Exists(path)) return "1";
+    if (!File.Exists(path))
+        {
+            return "1";
+        }
 
-    int maxId = File.ReadLines(path)
+        int maxId = File.ReadLines(path)
         .Where(l => !l.StartsWith(";") && l.Contains('|'))
         .Select(l => l.Split('|')[0])
         .Select(s => int.TryParse(s, out int n) ? n : 0)
@@ -147,10 +164,14 @@ public static async Task LisaaDoi()
         if (tiedot.TryGetProperty("title", out var otsikko))
         {
             if (otsikko.ValueKind == JsonValueKind.Array && otsikko.GetArrayLength() > 0)
-                nimi = Siisti(otsikko[0].GetString());
-            else if (otsikko.ValueKind == JsonValueKind.String)
-                nimi = Siisti(otsikko.GetString());
-        }
+                {
+                    nimi = Siisti(otsikko[0].GetString());
+                }
+                else if (otsikko.ValueKind == JsonValueKind.String)
+                {
+                    nimi = Siisti(otsikko.GetString());
+                }
+            }
 
         //tekijät
         var tekijat = new List<string>();
@@ -159,10 +180,21 @@ public static async Task LisaaDoi()
             foreach (var author in authors.EnumerateArray())
             {
                 string t = Siisti(Kentta(author, "given") + " " + Kentta(author, "family"));
-                if (t == "") t = Siisti(Kentta(author, "literal"));
-                if (t == "") t = Siisti(Kentta(author, "name"));
-                if (t != "") tekijat.Add(t);
-            }
+                if (t == "")
+                    {
+                        t = Siisti(Kentta(author, "literal"));
+                    }
+
+                    if (t == "")
+                    {
+                        t = Siisti(Kentta(author, "name"));
+                    }
+
+                    if (t != "")
+                    {
+                        tekijat.Add(t);
+                    }
+                }
         }
         string kirjoittajat = string.Join(", ", tekijat);
 
@@ -187,12 +219,24 @@ public static async Task LisaaDoi()
         //Muutetaan mahdolliset palvelusta saadut tyypit omiksi tyypeiksi, = muu jos ei löydy meidän tyypeistä
         string raaka = Kentta(tiedot, "type").ToLower();
         string tyyppi = "Muu";
-        if (raaka.Contains("article")) tyyppi = "Artikkeli";
-        else if (raaka.Contains("book") || raaka == "chapter") tyyppi = "Kirja";
-        else if (raaka.Contains("web") || raaka.Contains("blog")) tyyppi = "Verkkosivu";
-        else if (raaka == "motion_picture") tyyppi = "Video";
+        if (raaka.Contains("article"))
+            {
+                tyyppi = "Artikkeli";
+            }
+            else if (raaka.Contains("book") || raaka == "chapter")
+            {
+                tyyppi = "Kirja";
+            }
+            else if (raaka.Contains("web") || raaka.Contains("blog"))
+            {
+                tyyppi = "Verkkosivu";
+            }
+            else if (raaka == "motion_picture")
+            {
+                tyyppi = "Video";
+            }
 
-        Console.WriteLine("\nNimi: " + nimi);
+            Console.WriteLine("\nNimi: " + nimi);
         Console.WriteLine("Tekijät: " + kirjoittajat);
         Console.WriteLine("Vuosi: " + vuosi);
         Console.WriteLine("Tyyppi: " + tyyppi);
