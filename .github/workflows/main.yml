@@ -32,6 +32,7 @@ jobs:
       - name: Run Robot tests
         run: python -m robot -d tulokset tests/robot
       - name: Coverage report to Codecov
+        if: always()
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
