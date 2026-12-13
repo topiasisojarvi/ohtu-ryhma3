@@ -44,13 +44,13 @@ public class Lukija
             }
 
             string[] osat = rivi.Split('|', StringSplitOptions.TrimEntries);
-            if (osat.Length < 6)
+            if (osat.Length < 5)
             {
                 rivi = lukija.ReadLine();
                 continue;
             }
 
-            string[] rivinTagit = PilkoTagit(osat[5]);
+            string[] rivinTagit = osat.Length > 5 ? PilkoTagit(osat[5]) : Array.Empty<string>();
 
             bool tagitOk = haettavatTagit.All(h =>
             rivinTagit.Contains(h, StringComparer.OrdinalIgnoreCase));
