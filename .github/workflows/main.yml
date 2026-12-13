@@ -20,7 +20,7 @@ jobs:
         run: dotnet build tests/ReferenceManager.Tests/ReferenceManager.Tests.csproj --no-restore -c Release
       - name: Run tests
         run: dotnet test tests/ReferenceManager.Tests/ReferenceManager.Tests.csproj --no-build -c Release --collect:"XPlat Code Coverage"
-        #robot testit
+      #robot testit
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -33,6 +33,8 @@ jobs:
         run: python -m robot -d tulokset tests/robot
       - name: Coverage report to Codecov
         uses: codecov/codecov-action@v5
-        env:
-         CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage-results/**/coverage.cobertura.xml
+       
 
