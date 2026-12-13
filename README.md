@@ -1,5 +1,6 @@
 # Ohjelmistotuotanto - Ryhmä 3 miniprojekti
 [Projektin backlog](https://docs.google.com/spreadsheets/d/1WhkS42En0qwV-iNKMXV1Y5yeEsKkszIruz_aUnhb2qA/edit?usp=sharing)
+[![codecov](https://codecov.io/gh/topiasisojarvi/ohtu-ryhma3/graph/badge.svg?token=ZL7ZMARKKM)](https://codecov.io/gh/topiasisojarvi/ohtu-ryhma3)
 
 ## Definition of done:
 

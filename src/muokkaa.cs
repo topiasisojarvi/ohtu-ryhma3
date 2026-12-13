@@ -58,6 +58,7 @@ public class Muokkaa
         Console.Write($"Nimi ({nykyinenNimi}): ");
         string uusiNimi = LueTaiSailyta(Console.ReadLine(), nykyinenNimi);
 
+        Console.WriteLine("Jos tekijöitä on useita, erota ne pilkulla (esim. Meikäläinen Matti, Vuori Jyrki).");
         Console.Write($"Tekijä ({nykyinenTekija}): ");
         string uusiTekija = LueTaiSailyta(Console.ReadLine(), nykyinenTekija);
 

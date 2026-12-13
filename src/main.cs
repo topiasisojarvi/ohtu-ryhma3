@@ -13,14 +13,14 @@ class Program
         return Console.ReadKey(true).Key;
     }
 
-    static void Main()
+    static async Task Main()
     {
         Console.WriteLine("Ohjelma käynnistyy!!! ");
         Console.WriteLine("Valitse toiminto: \nEnter = lisää \nM = muokkaa \nP = poista \nL = lue \nB = muunna BibTeX-muotoon \nQ = lopeta");
         ConsoleKey? valinta;
         while ((valinta = LueValinta()) != null)
         {
-            if (valinta == ConsoleKey.Enter) Lisaa.Suorita();
+            if (valinta == ConsoleKey.Enter) await Lisaa.Suorita();
             if (valinta == ConsoleKey.M) Muokkaa.Suorita();
             if (valinta == ConsoleKey.P) Poista.Suorita();
             if (valinta == ConsoleKey.L) Lukija.Suorita();
