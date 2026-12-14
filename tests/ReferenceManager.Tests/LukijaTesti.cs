@@ -42,6 +42,25 @@ public class LukijaTestit
 
         Assert.Contains("Tiedosto on tyhjä", tulos);
     }
+
+    [Fact]
+    public void Suorita_aakkosjarjestys()
+    {
+        string tulos = AjaLukija(new[]
+        {
+            ";Kommenttirivi",
+            ";id|tyyppi|nimi|tekijä|vuosiluku",
+            "3|artikkeli|Testikirja|Pentti Benttinen|2010",
+            "1|kirja|Testiteos|Pentti Anttinen|2020",
+        });
+
+        int anttinenIndeksi = tulos.IndexOf("Anttinen", StringComparison.Ordinal);
+        int benttinenIndeksi = tulos.IndexOf("Benttinen", StringComparison.Ordinal);
+
+        Assert.True(anttinenIndeksi < benttinenIndeksi, "Anttisen pitäisi tulla ennen Benttistä.");
+    }
+
+
     // Luo väliaikaisen tiedoston ja ajaa Lukija.Suorita. Palauttaa lopuksi tulosteen.
     private static string AjaLukija(string[] rivit)
     {
