@@ -79,7 +79,7 @@ public class LisaaTestit
     [Fact]
     public void LisaaLahde_KysyyKaikkiKentat()
     {
-        var (_, tuloste) = AjaLisaa(null,"1", "Nimi", "Tekijä", "", "2020", "");
+        var (_, tuloste) = AjaLisaa(null, "1", "Nimi", "Tekijä", "", "2020", "");
 
         Assert.Contains("Tyyppi:", tuloste);
         Assert.Contains("Nimi:", tuloste);
@@ -120,7 +120,7 @@ public class LisaaTestit
             Console.SetIn(vanhaSyote);
             Console.SetOut(vanhaTulostus);
 
-            Directory.Delete(Directory.GetParent(kansio)!.FullName,true);
+            Directory.Delete(Directory.GetParent(kansio)!.FullName, true);
         }
     }
 
@@ -147,7 +147,7 @@ public class LisaaTestit
 
     // Ajaa Lisaa.LisaaLahde-metodin ja palauttaa
     // tiedoston rivit sekä konsoliin tulostetun tekstin.
-    private static (string[] rivit, string tuloste) AjaLisaa(string[]? alkuRivit,params string[] syotteet)
+    private static (string[] rivit, string tuloste) AjaLisaa(string[]? alkuRivit, params string[] syotteet)
     {
         string kansio = LuoKansio();
         string tiedosto = Path.Combine(kansio, "lahteet.txt");

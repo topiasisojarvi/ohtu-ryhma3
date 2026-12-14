@@ -68,10 +68,16 @@ public class BibtexMuunnin
             // Luetaan kopio, suodatetaan rivit ja kirjoitetaan ne BibTeX-muotoon.
             foreach (var line in File.ReadLines(TempTiedosto))
             {
-                if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith(";")) continue;
+                if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith(";"))
+                {
+                    continue;
+                }
 
                 var parts = line.Split('|', StringSplitOptions.TrimEntries);
-                if (parts.Length < 5) continue;
+                if (parts.Length < 5)
+                {
+                    continue;
+                }
 
                 int.TryParse(parts[4], out int julkaisuvuosi);
                 bool tyyppiOk = string.IsNullOrEmpty(tyyppiSuodatin) ||
@@ -80,7 +86,10 @@ public class BibtexMuunnin
                 bool sanaOk = string.IsNullOrEmpty(hakusana) ||
                     line.Contains(hakusana, StringComparison.OrdinalIgnoreCase);
 
-                if (!tyyppiOk || !vuosiOk || !sanaOk) continue;
+                if (!tyyppiOk || !vuosiOk || !sanaOk)
+                {
+                    continue;
+                }
 
                 string id = parts[0];
                 string tyyppi = parts[1];

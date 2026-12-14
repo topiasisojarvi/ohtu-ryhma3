@@ -1,20 +1,21 @@
 using System.Net.Http;
 using System.Text.Json;
 //kirjastot lähteen DOI.llä lisäämiseen
-public class Lisaa{
-public static string polku = "../../../../data/lahteet.txt";
-public async static Task Suorita()
+public class Lisaa
+{
+    public static string polku = "../../../../data/lahteet.txt";
+    public async static Task Suorita()
     {
         Console.WriteLine("1) Lisää lähteen tiedot itse");
         Console.WriteLine("2) Lisää lähde DOI-tunnisteella");
 
         string valinta = Console.ReadLine() ?? "";
 
-        if (valinta == "1"){LisaaLahde(polku);}
-        else if (valinta == "2"){ await LisaaDoi();}
+        if (valinta == "1") { LisaaLahde(polku); }
+        else if (valinta == "2") { await LisaaDoi(); }
     }
 
-public static void LisaaLahde(string polku)
+    public static void LisaaLahde(string polku)
     {
         string id = GetNextId(polku);
         Console.WriteLine($"ID: {id}");
@@ -49,73 +50,73 @@ public static void LisaaLahde(string polku)
 
     static readonly string[] Tyypit = { "Kirja", "Artikkeli", "Verkkosivu", "Video", "Muu" };
 
-static string ValitseTyyppi()
-{
-    while (true)
+    static string ValitseTyyppi()
     {
-        Console.WriteLine("Tyyppi:");
-        for (int i = 0; i < Tyypit.Length; i++)
+        while (true)
         {
-            Console.WriteLine($"  {i + 1}) {Tyypit[i]}");
-        }
-        Console.Write("Valinta: ");
+            Console.WriteLine("Tyyppi:");
+            for (int i = 0; i < Tyypit.Length; i++)
+            {
+                Console.WriteLine($"  {i + 1}) {Tyypit[i]}");
+            }
+            Console.Write("Valinta: ");
 
-        string? syote = Console.ReadLine();
-        if (syote == null)
+            string? syote = Console.ReadLine();
+            if (syote == null)
             {
                 throw new EndOfStreamException("Syöte loppui.");
             }
 
             if (int.TryParse(syote, out int valinta) && valinta >= 1 && valinta <= Tyypit.Length)
-        {
-            return Tyypit[valinta - 1];
+            {
+                return Tyypit[valinta - 1];
+            }
+
+            Console.WriteLine("Virheellinen valinta, yritä uudelleen.\n");
         }
-
-        Console.WriteLine("Virheellinen valinta, yritä uudelleen.\n");
     }
-}
 
-static string LueVuosi()
-{
-    while (true)
+    static string LueVuosi()
     {
-        Console.Write("Vuosiluku: ");
-        string? syote = Console.ReadLine();
-        if (syote == null)
+        while (true)
+        {
+            Console.Write("Vuosiluku: ");
+            string? syote = Console.ReadLine();
+            if (syote == null)
             {
                 throw new EndOfStreamException("Syöte loppui.");
             }
 
             if (int.TryParse(syote, out int vuosi) && vuosi >= 1 && vuosi <= DateTime.Now.Year)
-        {
-            return vuosi.ToString();
+            {
+                return vuosi.ToString();
+            }
+
+            Console.WriteLine("Anna kelvollinen vuosiluku.");
         }
-
-        Console.WriteLine("Anna kelvollinen vuosiluku.");
     }
-}
 
-private static string haeTagit()
-{
-    Console.WriteLine("Tagit (tyhjä rivi + enter lopettaa lisäämisen):");
-    var tagit = new List<string>();
-    while (true)
+    private static string haeTagit()
     {
-        Console.Write($"Tagi {tagit.Count + 1}: ");
-        string t = ("#" + Console.ReadLine() ?? "").Trim();
-        if (t == "#")
+        Console.WriteLine("Tagit (tyhjä rivi + enter lopettaa lisäämisen):");
+        var tagit = new List<string>();
+        while (true)
+        {
+            Console.Write($"Tagi {tagit.Count + 1}: ");
+            string t = ("#" + Console.ReadLine() ?? "").Trim();
+            if (t == "#")
             {
                 break;
             }
 
             tagit.Add(t);
+        }
+        return string.Join(", ", tagit);
     }
-    return string.Join(", ", tagit);
-}
 
-private static string GetNextId(string path)
-{
-    if (!File.Exists(path))
+    private static string GetNextId(string path)
+    {
+        if (!File.Exists(path))
         {
             return "1";
         }
@@ -127,42 +128,42 @@ private static string GetNextId(string path)
         .DefaultIfEmpty(0)
         .Max();
 
-    return (maxId + 1).ToString();
-}
-
-
-//doi:n avulla lähteen lisääminen
-public static async Task LisaaDoi()
-{
-    Console.Write("Anna DOI-tunniste: ");
-    string doi = (Console.ReadLine() ?? "").Trim();
-
-    //poistetaan etuliitteet (https://doi.org/, doi: jne.)
-    int alku = doi.IndexOf("10.");
-    if (alku < 0)
-    {
-        Console.WriteLine("Virheellinen DOI-tunniste.");
-        return;
+        return (maxId + 1).ToString();
     }
-    doi = doi.Substring(alku);
 
-    //yhteys DOI-palveluun
-    using HttpClient client = new HttpClient();
-    //tiedot json muodossa
-    client.DefaultRequestHeaders.Add("Accept", "application/vnd.citationstyles.csl+json");
 
-    try
+    //doi:n avulla lähteen lisääminen
+    public static async Task LisaaDoi()
     {
-        //lähteen tiedot
-        string json = await client.GetStringAsync("https://doi.org/" + Uri.EscapeDataString(doi).Replace("%2F", "/"));
-        using JsonDocument dokumentti = JsonDocument.Parse(json);
-        JsonElement tiedot = dokumentti.RootElement;
+        Console.Write("Anna DOI-tunniste: ");
+        string doi = (Console.ReadLine() ?? "").Trim();
 
-        //otsikko voi olla teksti tai lista
-        string nimi = "";
-        if (tiedot.TryGetProperty("title", out var otsikko))
+        //poistetaan etuliitteet (https://doi.org/, doi: jne.)
+        int alku = doi.IndexOf("10.");
+        if (alku < 0)
         {
-            if (otsikko.ValueKind == JsonValueKind.Array && otsikko.GetArrayLength() > 0)
+            Console.WriteLine("Virheellinen DOI-tunniste.");
+            return;
+        }
+        doi = doi.Substring(alku);
+
+        //yhteys DOI-palveluun
+        using HttpClient client = new HttpClient();
+        //tiedot json muodossa
+        client.DefaultRequestHeaders.Add("Accept", "application/vnd.citationstyles.csl+json");
+
+        try
+        {
+            //lähteen tiedot
+            string json = await client.GetStringAsync("https://doi.org/" + Uri.EscapeDataString(doi).Replace("%2F", "/"));
+            using JsonDocument dokumentti = JsonDocument.Parse(json);
+            JsonElement tiedot = dokumentti.RootElement;
+
+            //otsikko voi olla teksti tai lista
+            string nimi = "";
+            if (tiedot.TryGetProperty("title", out var otsikko))
+            {
+                if (otsikko.ValueKind == JsonValueKind.Array && otsikko.GetArrayLength() > 0)
                 {
                     nimi = Siisti(otsikko[0].GetString());
                 }
@@ -172,14 +173,14 @@ public static async Task LisaaDoi()
                 }
             }
 
-        //tekijät
-        var tekijat = new List<string>();
-        if (tiedot.TryGetProperty("author", out var authors))
-        {
-            foreach (var author in authors.EnumerateArray())
+            //tekijät
+            var tekijat = new List<string>();
+            if (tiedot.TryGetProperty("author", out var authors))
             {
-                string t = Siisti(Kentta(author, "given") + " " + Kentta(author, "family"));
-                if (t == "")
+                foreach (var author in authors.EnumerateArray())
+                {
+                    string t = Siisti(Kentta(author, "given") + " " + Kentta(author, "family"));
+                    if (t == "")
                     {
                         t = Siisti(Kentta(author, "literal"));
                     }
@@ -194,25 +195,25 @@ public static async Task LisaaDoi()
                         tekijat.Add(t);
                     }
                 }
-        }
-        string kirjoittajat = string.Join(", ", tekijat);
+            }
+            string kirjoittajat = string.Join(", ", tekijat);
 
-        //julkaisuvuosi
-        string vuosi = "";
-        if (tiedot.TryGetProperty("issued", out var julkaistu) &&
-            julkaistu.TryGetProperty("date-parts", out var osat) &&
-            osat.GetArrayLength() > 0 && osat[0].GetArrayLength() > 0)
-        {
-            vuosi = osat[0][0].ToString();
-        }
+            //julkaisuvuosi
+            string vuosi = "";
+            if (tiedot.TryGetProperty("issued", out var julkaistu) &&
+                julkaistu.TryGetProperty("date-parts", out var osat) &&
+                osat.GetArrayLength() > 0 && osat[0].GetArrayLength() > 0)
+            {
+                vuosi = osat[0][0].ToString();
+            }
 
-        //kysytään tägit
-        string tagit = haeTagit();
+            //kysytään tägit
+            string tagit = haeTagit();
 
-        //Muutetaan mahdolliset palvelusta saadut tyypit omiksi tyypeiksi, = muu jos ei löydy meidän tyypeistä
-        string raaka = Kentta(tiedot, "type").ToLower();
-        string tyyppi = "Muu";
-        if (raaka.Contains("article"))
+            //Muutetaan mahdolliset palvelusta saadut tyypit omiksi tyypeiksi, = muu jos ei löydy meidän tyypeistä
+            string raaka = Kentta(tiedot, "type").ToLower();
+            string tyyppi = "Muu";
+            if (raaka.Contains("article"))
             {
                 tyyppi = "Artikkeli";
             }
@@ -230,62 +231,62 @@ public static async Task LisaaDoi()
             }
 
             Console.WriteLine("\nNimi: " + nimi);
-        Console.WriteLine("Tekijät: " + kirjoittajat);
-        Console.WriteLine("Vuosi: " + vuosi);
-        Console.WriteLine("Tyyppi: " + tyyppi);
-        Console.WriteLine("DOI: " + doi);
-        Console.WriteLine("Tagit: " + tagit);
+            Console.WriteLine("Tekijät: " + kirjoittajat);
+            Console.WriteLine("Vuosi: " + vuosi);
+            Console.WriteLine("Tyyppi: " + tyyppi);
+            Console.WriteLine("DOI: " + doi);
+            Console.WriteLine("Tagit: " + tagit);
 
-        Console.Write("\nHaluatko lisätä edellä olevan lähteen (y/n). (Voit muokata myöhemmin): ");
+            Console.Write("\nHaluatko lisätä edellä olevan lähteen (y/n). (Voit muokata myöhemmin): ");
 
-        if ((Console.ReadLine() ?? "").Trim().ToLower() != "y")
-        {
-            Console.WriteLine("Lähdettä ei lisätty.");
-            return;
+            if ((Console.ReadLine() ?? "").Trim().ToLower() != "y")
+            {
+                Console.WriteLine("Lähdettä ei lisätty.");
+                return;
+            }
+
+            //tallennettav rivi
+            string line = string.Join("|", GetNextId(polku), tyyppi, nimi, kirjoittajat, vuosi, tagit);
+
+            File.AppendAllText(polku, line + Environment.NewLine);
+            Console.WriteLine("Lähde on lisätty");
         }
-
-        //tallennettav rivi
-        string line = string.Join("|", GetNextId(polku), tyyppi, nimi, kirjoittajat, vuosi, tagit);
-
-        File.AppendAllText(polku, line + Environment.NewLine);
-        Console.WriteLine("Lähde on lisätty");
-    }
-    catch (Exception e)
-    {
-        Console.WriteLine("Lähteen hakeminen epäonnistui: " + e.Message);
-    }
-}
-
-
-//hakee json oliosta halutun tekstikentän
-private static string Kentta(JsonElement e, string avain)
-{
-    if (e.TryGetProperty(avain, out var arvo))
-    {
-        if (arvo.ValueKind == JsonValueKind.String)
+        catch (Exception e)
         {
-            return arvo.GetString() ?? "";
+            Console.WriteLine("Lähteen hakeminen epäonnistui: " + e.Message);
         }
     }
 
-    return "";
-}
 
-
-//Siivoaa ylimääräiset välit, sekä "|", koska käytämme niitä erottimina
-private static string Siisti(string? teksti)
-{
-    if (teksti == null)
+    //hakee json oliosta halutun tekstikentän
+    private static string Kentta(JsonElement e, string avain)
     {
-        teksti = "";
+        if (e.TryGetProperty(avain, out var arvo))
+        {
+            if (arvo.ValueKind == JsonValueKind.String)
+            {
+                return arvo.GetString() ?? "";
+            }
+        }
+
+        return "";
     }
 
-    teksti = teksti.Replace("|", " ");
 
-    string[] sanat = teksti.Split(
-        (char[]?)null,StringSplitOptions.RemoveEmptyEntries
-    );
+    //Siivoaa ylimääräiset välit, sekä "|", koska käytämme niitä erottimina
+    private static string Siisti(string? teksti)
+    {
+        if (teksti == null)
+        {
+            teksti = "";
+        }
 
-    return string.Join(" ", sanat);
-}
+        teksti = teksti.Replace("|", " ");
+
+        string[] sanat = teksti.Split(
+            (char[]?)null, StringSplitOptions.RemoveEmptyEntries
+        );
+
+        return string.Join(" ", sanat);
+    }
 }
