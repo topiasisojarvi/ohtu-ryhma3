@@ -1,9 +1,17 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Text;
 public class BibtexMuunnin
 {
-    static string polku = "../data/lahteet.txt";
+
+    private static string EnsimmaisenKirjoittajanSukunimi(string authors)
+    {
+        string ekaAuthor = authors.Split(',', StringSplitOptions.TrimEntries)[0];
+        string[] nameParts = ekaAuthor.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return nameParts.Length == 0 ? "" : nameParts[nameParts.Length - 1];
+    }
+
     // Parametriton Suorita-metodi kutsuu parametrillista Suorita-metodia, joka suorittaa varsinaisen muunnoksen.
     public static void Suorita()
     {
@@ -12,6 +20,8 @@ public class BibtexMuunnin
     public static void Suorita(string[] args)
     {
         // Määritetään syöte- ja tulostetiedostojen polut.
+        Console.WriteLine("Anna syötetiedoston nimi (ilman tiedostopäätettä):");
+        string InputTiedostoNimi = Console.ReadLine();
         // Käyttäjä saa päättää tulostetiedoston nimen, mutta syötetiedosto on aina sama.
         Console.WriteLine("Anna tulostetiedoston nimi (ilman tiedostopäätettä):");
         string TiedostoNimi = Console.ReadLine();
@@ -23,43 +33,82 @@ public class BibtexMuunnin
             return;
         }
 
-        string InputTiedosto = args.Length > 0 ? args[0] : polku;
-        string OutputTiedosto = args.Length > 1 ? args[1] : "../../../../data/" + TiedostoNimi + ".bib";
+        // Kysytään käyttäjältä minkälaisia suodatuksia hän haluaa tehdä lähteille. 
+        // Tyhjä syöte tarkoittaa, että suodatusta ei tehdä kyseisen kentän osalta. 
 
-        var sb = new StringBuilder();
-        // Lasketaan countilla muunnettujen lähteiden määrä.
-        int count = 0;
+        Console.WriteLine("Suodatetaan lähteitä. Jätä tyhjäksi, jos et halua suodattaa kyseisen kentän osalta.");
 
-        // Luetaan syötetiedosto, jaotellaan rivit osiin "|" merkin perusteella ja kirjoitetaan ne BibTeX-muotoon tulostetiedostoon.
-        foreach (var line in File.ReadLines(InputTiedosto))
+        Console.WriteLine("Hakusana (tyhjä = kaikki):");
+        string hakusana = Console.ReadLine() ?? "";
+
+        Console.WriteLine("Tyyppi (tyhjä = kaikki):");
+        string tyyppiSuodatin = Console.ReadLine() ?? "";
+
+        Console.WriteLine("Julkaisuvuosi vähintään (tyhjä = kaikki):");
+        int.TryParse(Console.ReadLine(), out int minVuosi);
+
+        string InputTiedosto = args.Length > 0
+            ? args[0]
+            : Path.Combine("..", "data", InputTiedostoNimi + ".txt");
+
+        string OutputTiedosto = args.Length > 1
+            ? args[1]
+            : Path.Combine("..", "data", TiedostoNimi + ".bib");
+
+        string TempTiedosto = Path.GetTempFileName();
+        try
         {
-            if (line.StartsWith(";") || !line.Contains('|'))
+            File.Copy(InputTiedosto, TempTiedosto, true);
+
+            var sb = new StringBuilder();
+            var entries = new List<(string LastName, string Bibtex)>();
+            // Lasketaan countilla muunnettujen lähteiden määrä.
+            int count = 0;
+
+            // Luetaan kopio, suodatetaan rivit ja kirjoitetaan ne BibTeX-muotoon.
+            foreach (var line in File.ReadLines(TempTiedosto))
             {
-                continue;
-            }
+                if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith(";")) continue;
 
-            var parts = line.Split('|');
-            if (parts.Length < 5)
+                var parts = line.Split('|', StringSplitOptions.TrimEntries);
+                if (parts.Length < 5) continue;
+
+                int.TryParse(parts[4], out int julkaisuvuosi);
+                bool tyyppiOk = string.IsNullOrEmpty(tyyppiSuodatin) ||
+                    parts[1].Equals(tyyppiSuodatin, StringComparison.OrdinalIgnoreCase);
+                bool vuosiOk = julkaisuvuosi >= minVuosi;
+                bool sanaOk = string.IsNullOrEmpty(hakusana) ||
+                    line.Contains(hakusana, StringComparison.OrdinalIgnoreCase);
+
+                if (!tyyppiOk || !vuosiOk || !sanaOk) continue;
+
+                string id = parts[0];
+                string tyyppi = parts[1];
+                string nimi = parts[2];
+                string tekija = parts[3];
+                string vuosi = parts[4];
+
+                var entry = new StringBuilder();
+                entry.AppendLine($"@{tyyppi}{{{id},");
+                entry.AppendLine($"  author={{ {tekija} }},");
+                entry.AppendLine($"  title={{ {nimi} }},");
+                entry.AppendLine($"  year={{ {vuosi} }}");
+                entry.AppendLine("}");
+                entry.AppendLine();
+
+                entries.Add((EnsimmaisenKirjoittajanSukunimi(tekija), entry.ToString()));
+                count++;
+            }
+            foreach (var entry in entries.OrderBy(item => item.LastName, StringComparer.CurrentCultureIgnoreCase))
             {
-                continue;
+                sb.Append(entry.Bibtex);
             }
-
-            string id = parts[0];
-            string tyyppi = parts[1];
-            string nimi = parts[2];
-            string tekija = parts[3];
-            string vuosi = parts[4];
-
-            sb.AppendLine($"@{tyyppi}{{{id},");
-            sb.AppendLine($"  author={{ {tekija} }},");
-            sb.AppendLine($"  title={{ {nimi} }},");
-            sb.AppendLine($"  year={{ {vuosi} }}");
-            sb.AppendLine("}");
-            sb.AppendLine();
-
-            count++;
+            File.WriteAllText(OutputTiedosto, sb.ToString());
+            Console.WriteLine($"Muunnettiin {count} lähdettä tiedostoon {OutputTiedosto} BibTeX-muotoon.");
         }
-        File.WriteAllText(OutputTiedosto, sb.ToString());
-        Console.WriteLine($"Muunnettiin {count} lähdettä tiedostoon {OutputTiedosto} BibTeX-muotoon.");
+        finally
+        {
+            File.Delete(TempTiedosto);
+        }
     }
 }

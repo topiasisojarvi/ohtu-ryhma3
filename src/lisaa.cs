@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Text.Json;
 //kirjastot lähteen DOI.llä lisäämiseen
 public class Lisaa{
-public static string polku = "../data/lahteet.txt";
+public static string polku = "../../../../data/lahteet.txt";
 public async static Task Suorita()
     {
         Console.WriteLine("1) Lisää lähteen tiedot itse");
@@ -207,13 +207,7 @@ public static async Task LisaaDoi()
         }
 
         //kysytään tägit
-        string tagit = "";
-        Console.Write("\nLisää tägejä t, tyhjä rivi jatkaa ohjelmaa: ");
-        string? vastaus = Console.ReadLine();
-        if  (vastaus?.Trim().ToLower() == "t")
-        {
-            tagit = haeTagit();
-        }
+        string tagit = haeTagit();
 
         //Muutetaan mahdolliset palvelusta saadut tyypit omiksi tyypeiksi, = muu jos ei löydy meidän tyypeistä
         string raaka = Kentta(tiedot, "type").ToLower();
@@ -240,6 +234,7 @@ public static async Task LisaaDoi()
         Console.WriteLine("Vuosi: " + vuosi);
         Console.WriteLine("Tyyppi: " + tyyppi);
         Console.WriteLine("DOI: " + doi);
+        Console.WriteLine("Tagit: " + tagit);
 
         Console.Write("\nHaluatko lisätä edellä olevan lähteen (y/n). (Voit muokata myöhemmin): ");
 
@@ -293,28 +288,4 @@ private static string Siisti(string? teksti)
 
     return string.Join(" ", sanat);
 }
-
-
-//tallentaa rivin ja varmistaa oikean rivinvaihdon
-private static void tallennaRivi(string polku, string line)
-{
-    string[] rivit = File.Exists(polku)
-        ? File.ReadAllLines(polku)
-        : Array.Empty<string>();
-
-    using (StreamWriter kirjoittaja = new StreamWriter(polku))
-    {
-        foreach (string rivi in rivit)
-        {
-            if (!string.IsNullOrWhiteSpace(rivi))
-            {
-                kirjoittaja.WriteLine(rivi);
-            }
-        }
-
-        kirjoittaja.WriteLine(line);
-    }
-}
-
-
 }
