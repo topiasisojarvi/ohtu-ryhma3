@@ -3,15 +3,16 @@ using System.Security.Cryptography.X509Certificates;
 using System.IO;
 using System.Collections.Generic;
 
-public class Poista{
-static string polku = "../../../../data/lahteet.txt";
-public static void Suorita ()
+public class Poista
 {
-    Console.WriteLine("Valitse poistettava lähde: ");
+    static string polku = "../../../../data/lahteet.txt";
+    public static void Suorita()
+    {
+        Console.WriteLine("Valitse poistettava lähde: ");
 
-    List<string> rivit = new List<string>();
+        List<string> rivit = new List<string>();
 
-    foreach(string rivi in File.ReadLines(polku))
+        foreach (string rivi in File.ReadLines(polku))
         {
             if (!rivi.TrimStart().StartsWith(";"))
             {
@@ -21,7 +22,7 @@ public static void Suorita ()
 
         string? poistettavanId = Console.ReadLine();
 
-         if (string.IsNullOrWhiteSpace(poistettavanId))
+        if (string.IsNullOrWhiteSpace(poistettavanId))
         {
             Console.WriteLine("Virheellinen syöte, mitään ei poistettu.");
             return;
@@ -35,10 +36,10 @@ public static void Suorita ()
             .Where(rivi => !rivi.TrimStart().StartsWith(poistettavanId + "|"))
             .ToArray();
 
-            File.WriteAllLines(polku, uudetRivit);
+        File.WriteAllLines(polku, uudetRivit);
 
-            Console.WriteLine("Lähde poistettu");
-} 
+        Console.WriteLine("Lähde poistettu");
+    }
 
-          
+
 }

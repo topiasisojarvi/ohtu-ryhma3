@@ -1,4 +1,5 @@
 ﻿namespace ReferenceManager.Tests;
+
 using Xunit;
 using System.IO;
 
@@ -9,7 +10,7 @@ public class UnitTest1
     public void Suorita_PoistaaValitunLahteen()
     {
         //luodaan testikansio ja mallilähteet
-        string testikansio = Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString());
+        string testikansio = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
 
         string dataKansio = Path.Combine(testikansio, "data");
         string srcKansio = Path.Combine(testikansio, "src", "bin", "Debug", "net11.0");

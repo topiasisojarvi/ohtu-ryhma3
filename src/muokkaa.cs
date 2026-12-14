@@ -10,7 +10,7 @@ public class Muokkaa
     {
         MuokkaaLahde(polku);
     }
-    
+
     public static void MuokkaaLahde(string polku)
     {
         if (!File.Exists(polku))
@@ -51,7 +51,7 @@ public class Muokkaa
         string nykyinenVuosi = osat.Length > 4 ? osat[4] : "";
 
         Console.WriteLine("Jätä kenttä tyhjäksi, jos haluat säilyttää nykyisen tiedon.");
-       
+
         Console.Write($"Tyyppi ({nykyinenTyyppi}): ");
         string uusiTyyppi = LueTaiSailyta(Console.ReadLine(), nykyinenTyyppi);
 
@@ -89,7 +89,7 @@ public class Muokkaa
 
         }
 
-        return -1; 
+        return -1;
     }
 
     public static string LueTaiSailyta(string? syote, string nykyinenArvo)
