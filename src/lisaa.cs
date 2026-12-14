@@ -31,11 +31,7 @@ public class Lisaa
         {
             Console.Write($"Tekijä {tekijat.Count + 1}: ");
             string t = (Console.ReadLine() ?? "").Trim();
-            if (t == "")
-            {
-                break;
-            }
-
+            if (t == "") break;
             tekijat.Add(t);
         }
         string tekija = string.Join(", ", tekijat);
@@ -62,10 +58,7 @@ public class Lisaa
             Console.Write("Valinta: ");
 
             string? syote = Console.ReadLine();
-            if (syote == null)
-            {
-                throw new EndOfStreamException("Syöte loppui.");
-            }
+            if (syote == null) throw new EndOfStreamException("Syöte loppui.");
 
             if (int.TryParse(syote, out int valinta) && valinta >= 1 && valinta <= Tyypit.Length)
             {
@@ -82,16 +75,10 @@ public class Lisaa
         {
             Console.Write("Vuosiluku: ");
             string? syote = Console.ReadLine();
-            if (syote == null)
-            {
-                throw new EndOfStreamException("Syöte loppui.");
-            }
-
-            if (int.TryParse(syote, out int vuosi) && vuosi >= 1 && vuosi <= DateTime.Now.Year)
-            {
-                return vuosi.ToString();
-            }
-
+            if (syote == null) throw new EndOfStreamException("Syöte loppui.");
+            
+            if (int.TryParse(syote, out int vuosi) && vuosi >= 1 && vuosi <= DateTime.Now.Year) return vuosi.ToString();
+            
             Console.WriteLine("Anna kelvollinen vuosiluku.");
         }
     }
@@ -104,11 +91,7 @@ public class Lisaa
         {
             Console.Write($"Tagi {tagit.Count + 1}: ");
             string t = ("#" + Console.ReadLine() ?? "").Trim();
-            if (t == "#")
-            {
-                break;
-            }
-
+            if (t == "#") break;
             tagit.Add(t);
         }
         return string.Join(", ", tagit);
@@ -116,10 +99,7 @@ public class Lisaa
 
     private static string GetNextId(string path)
     {
-        if (!File.Exists(path))
-        {
-            return "1";
-        }
+        if (!File.Exists(path)) return "1";
 
         int maxId = File.ReadLines(path)
         .Where(l => !l.StartsWith(";") && l.Contains('|'))
@@ -180,20 +160,9 @@ public class Lisaa
                 foreach (var author in authors.EnumerateArray())
                 {
                     string t = Siisti(Kentta(author, "given") + " " + Kentta(author, "family"));
-                    if (t == "")
-                    {
-                        t = Siisti(Kentta(author, "literal"));
-                    }
-
-                    if (t == "")
-                    {
-                        t = Siisti(Kentta(author, "name"));
-                    }
-
-                    if (t != "")
-                    {
-                        tekijat.Add(t);
-                    }
+                    if (t == "") t = Siisti(Kentta(author, "literal"));
+                    if (t == "") t = Siisti(Kentta(author, "name"));
+                    if (t != "") tekijat.Add(t);
                 }
             }
             string kirjoittajat = string.Join(", ", tekijat);
@@ -213,23 +182,11 @@ public class Lisaa
             //Muutetaan mahdolliset palvelusta saadut tyypit omiksi tyypeiksi, = muu jos ei löydy meidän tyypeistä
             string raaka = Kentta(tiedot, "type").ToLower();
             string tyyppi = "Muu";
-            if (raaka.Contains("article"))
-            {
-                tyyppi = "Artikkeli";
-            }
-            else if (raaka.Contains("book") || raaka == "chapter")
-            {
-                tyyppi = "Kirja";
-            }
-            else if (raaka.Contains("web") || raaka.Contains("blog"))
-            {
-                tyyppi = "Verkkosivu";
-            }
-            else if (raaka == "motion_picture")
-            {
-                tyyppi = "Video";
-            }
-
+            if (raaka.Contains("article")) tyyppi = "Artikkeli";
+            else if (raaka.Contains("book") || raaka == "chapter") tyyppi = "Kirja";
+            else if (raaka.Contains("web") || raaka.Contains("blog")) tyyppi = "Verkkosivu";
+            else if (raaka == "motion_picture") tyyppi = "Video";
+            
             Console.WriteLine("\nNimi: " + nimi);
             Console.WriteLine("Tekijät: " + kirjoittajat);
             Console.WriteLine("Vuosi: " + vuosi);
@@ -263,7 +220,7 @@ public class Lisaa
     {
         if (e.TryGetProperty(avain, out var arvo))
         {
-            if (arvo.ValueKind == JsonValueKind.String)
+            if (arvo.ValueKind == JsonValueKind.String) 
             {
                 return arvo.GetString() ?? "";
             }
@@ -276,11 +233,8 @@ public class Lisaa
     //Siivoaa ylimääräiset välit, sekä "|", koska käytämme niitä erottimina
     private static string Siisti(string? teksti)
     {
-        if (teksti == null)
-        {
-            teksti = "";
-        }
-
+        if (teksti == null) teksti = "";
+        
         teksti = teksti.Replace("|", " ");
 
         string[] sanat = teksti.Split(

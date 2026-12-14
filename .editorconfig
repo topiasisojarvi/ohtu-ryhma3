@@ -3,6 +3,7 @@ root = true
 [*.cs]
 indent_style = space
 indent_size = 4
+csharp_prefer_braces = when_multiline
 dotnet_diagnostic.IDE0011.severity = warning
 dotnet_diagnostic.IDE0059.severity = warning
 
