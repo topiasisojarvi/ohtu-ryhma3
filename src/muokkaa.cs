@@ -82,11 +82,7 @@ public class Muokkaa
             if (rivi.TrimStart().StartsWith(";") || !rivi.Contains('|')) continue;
 
             string riviId = rivi.Split('|')[0].Trim();
-            if (riviId == id.Trim())
-            {
-                return i;
-            }
-
+            if (riviId == id.Trim()) return i;
         }
 
         return -1;

@@ -76,12 +76,9 @@ public class Lisaa
             Console.Write("Vuosiluku: ");
             string? syote = Console.ReadLine();
             if (syote == null) throw new EndOfStreamException("Syöte loppui.");
-
-            if (int.TryParse(syote, out int vuosi) && vuosi >= 1 && vuosi <= DateTime.Now.Year)
-            {
-                return vuosi.ToString();
-            }
-
+            
+            if (int.TryParse(syote, out int vuosi) && vuosi >= 1 && vuosi <= DateTime.Now.Year) return vuosi.ToString();
+            
             Console.WriteLine("Anna kelvollinen vuosiluku.");
         }
     }
@@ -105,11 +102,11 @@ public class Lisaa
         if (!File.Exists(path)) return "1";
 
         int maxId = File.ReadLines(path)
-            .Where(l => !l.StartsWith(";") && l.Contains('|'))
-            .Select(l => l.Split('|')[0])
-            .Select(s => int.TryParse(s, out int n) ? n : 0)
-            .DefaultIfEmpty(0)
-            .Max();
+        .Where(l => !l.StartsWith(";") && l.Contains('|'))
+        .Select(l => l.Split('|')[0])
+        .Select(s => int.TryParse(s, out int n) ? n : 0)
+        .DefaultIfEmpty(0)
+        .Max();
 
         return (maxId + 1).ToString();
     }
@@ -147,9 +144,13 @@ public class Lisaa
             if (tiedot.TryGetProperty("title", out var otsikko))
             {
                 if (otsikko.ValueKind == JsonValueKind.Array && otsikko.GetArrayLength() > 0)
+                {
                     nimi = Siisti(otsikko[0].GetString());
+                }
                 else if (otsikko.ValueKind == JsonValueKind.String)
+                {
                     nimi = Siisti(otsikko.GetString());
+                }
             }
 
             //tekijät
@@ -185,7 +186,7 @@ public class Lisaa
             else if (raaka.Contains("book") || raaka == "chapter") tyyppi = "Kirja";
             else if (raaka.Contains("web") || raaka.Contains("blog")) tyyppi = "Verkkosivu";
             else if (raaka == "motion_picture") tyyppi = "Video";
-
+            
             Console.WriteLine("\nNimi: " + nimi);
             Console.WriteLine("Tekijät: " + kirjoittajat);
             Console.WriteLine("Vuosi: " + vuosi);
@@ -219,7 +220,7 @@ public class Lisaa
     {
         if (e.TryGetProperty(avain, out var arvo))
         {
-            if (arvo.ValueKind == JsonValueKind.String)
+            if (arvo.ValueKind == JsonValueKind.String) 
             {
                 return arvo.GetString() ?? "";
             }
@@ -232,11 +233,8 @@ public class Lisaa
     //Siivoaa ylimääräiset välit, sekä "|", koska käytämme niitä erottimina
     private static string Siisti(string? teksti)
     {
-        if (teksti == null)
-        {
-            teksti = "";
-        }
-
+        if (teksti == null) teksti = "";
+        
         teksti = teksti.Replace("|", " ");
 
         string[] sanat = teksti.Split(

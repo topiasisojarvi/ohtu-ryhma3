@@ -153,7 +153,9 @@ public class LisaaTestit
         string tiedosto = Path.Combine(kansio, "lahteet.txt");
 
         if (alkuRivit != null)
+        {
             File.WriteAllLines(tiedosto, alkuRivit);
+        }
 
         TextReader vanhaSyote = Console.In;
         TextWriter vanhaTulostus = Console.Out;
@@ -219,7 +221,9 @@ public class LisaaTestit
             Console.SetOut(vanhaTulostus);
 
             if (Directory.Exists(kansio))
+            {
                 Directory.Delete(kansio, true);
+            }
         }
     }
 }

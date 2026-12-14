@@ -7,7 +7,9 @@ class Program
         {
             string? rivi = Console.ReadLine();
             if (rivi == null) return null;
+            
             if (rivi == "") return ConsoleKey.Enter;
+            
             return Enum.TryParse<ConsoleKey>(rivi.Trim(), true, out var k) ? k : ConsoleKey.NoName;
         }
         return Console.ReadKey(true).Key;

@@ -69,7 +69,7 @@ public class BibtexMuunnin
             foreach (var line in File.ReadLines(TempTiedosto))
             {
                 if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith(";")) continue;
-
+                
                 var parts = line.Split('|', StringSplitOptions.TrimEntries);
                 if (parts.Length < 5) continue;
 
@@ -81,7 +81,7 @@ public class BibtexMuunnin
                     line.Contains(hakusana, StringComparison.OrdinalIgnoreCase);
 
                 if (!tyyppiOk || !vuosiOk || !sanaOk) continue;
-
+                
                 string id = parts[0];
                 string tyyppi = parts[1];
                 string nimi = parts[2];
