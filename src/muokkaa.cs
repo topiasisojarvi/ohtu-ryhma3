@@ -20,7 +20,7 @@ public class Muokkaa
 
         string[] rivit = File.ReadAllLines(polku);
         string[] lahderivit = rivit
-            .Where(r => !r.TrimStart().StartsWith(";") && r.Contains('|'))
+            .Where(r => !r.TrimStart().StartsWith(';', StringComparison.Ordinal) && r.Contains('|'))
             .ToArray();
 
         if (lahderivit.Length == 0)
@@ -79,7 +79,7 @@ public class Muokkaa
         for (int i = 0; i < rivit.Length; i++)
         {
             string rivi = rivit[i];
-            if (rivi.TrimStart().StartsWith(";") || !rivi.Contains('|')) continue;
+            if (rivi.TrimStart().StartsWith(';', StringComparison.Ordinal) || !rivi.Contains('|')) continue;
 
             string riviId = rivi.Split('|')[0].Trim();
             if (riviId == id.Trim()) return i;

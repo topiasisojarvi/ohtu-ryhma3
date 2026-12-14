@@ -4,6 +4,8 @@ root = true
 indent_style = space
 indent_size = 4
 csharp_prefer_braces = when_multiline
+dotnet_style_prefer_collection_expression = false
+dotnet_diagnostic.IDE0008.severity = none
 dotnet_diagnostic.IDE0011.severity = warning
 dotnet_diagnostic.IDE0059.severity = warning
 

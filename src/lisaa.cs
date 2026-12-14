@@ -76,9 +76,7 @@ public class Lisaa
             Console.Write("Vuosiluku: ");
             string? syote = Console.ReadLine();
             if (syote == null) throw new EndOfStreamException("Syöte loppui.");
-            
             if (int.TryParse(syote, out int vuosi) && vuosi >= 1 && vuosi <= DateTime.Now.Year) return vuosi.ToString();
-            
             Console.WriteLine("Anna kelvollinen vuosiluku.");
         }
     }
