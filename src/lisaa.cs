@@ -249,28 +249,4 @@ private static string Siisti(string? teksti)
 
     return string.Join(" ", sanat);
 }
-
-
-//tallentaa rivin ja varmistaa oikean rivinvaihdon
-private static void tallennaRivi(string polku, string line)
-{
-    string[] rivit = File.Exists(polku)
-        ? File.ReadAllLines(polku)
-        : Array.Empty<string>();
-
-    using (StreamWriter kirjoittaja = new StreamWriter(polku))
-    {
-        foreach (string rivi in rivit)
-        {
-            if (!string.IsNullOrWhiteSpace(rivi))
-            {
-                kirjoittaja.WriteLine(rivi);
-            }
-        }
-
-        kirjoittaja.WriteLine(line);
-    }
-}
-
-
 }
