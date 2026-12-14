@@ -73,6 +73,60 @@ Tagien lisaaminen onnistuu
     ${sisalto}=    Get File    ${DATA_FILE}
     Should Contain    ${sisalto}    2|Kirja|Tagitestikirja|Tagien testaaja|2024|#ohjelmointi, #testaus
 
+DOI lahteen hakeminen ja tallentaminen onnistuu
+    ${syote}=    Set Variable
+    ...    ${\n}2${\n}10.1038/nature12373${\n}${\n}y${\n}
+
+    ${tulos}=    Run Process
+    ...    dotnet
+    ...    ${DLL}
+    ...    stdin=${syote}
+    ...    cwd=${APP_DIR}
+    ...    timeout=60s
+
+    Should Be Equal As Integers    ${tulos.rc}    0
+    Should Contain    ${tulos.stdout}    Nimi:
+    Should Contain    ${tulos.stdout}    Tekijät:
+    Should Contain    ${tulos.stdout}    Lähde on lisätty
+
+    ${sisalto}=    Get File    ${DATA_FILE}
+    Should Contain    ${sisalto}    2|
+
+DOI lahteen tagit tallentuvat
+    ${syote}=    Set Variable
+    ...    ${\n}2${\n}10.1038/nature12373${\n}ohjelmointi${\n}testaus${\n}${\n}y${\n}
+
+    ${tulos}=    Run Process
+    ...    dotnet
+    ...    ${DLL}
+    ...    stdin=${syote}
+    ...    cwd=${APP_DIR}
+    ...    timeout=60s
+
+    Should Be Equal As Integers    ${tulos.rc}    0
+    Should Contain    ${tulos.stdout}    Lähde on lisätty
+
+    ${sisalto}=    Get File    ${DATA_FILE}
+    ${odotettu}=    Evaluate    chr(35) + "ohjelmointi, " + chr(35) + "testaus"
+    Should Contain    ${sisalto}    ${odotettu}
+
+DOI lahteen lisaamisen voi peruuttaa
+    ${syote}=    Set Variable
+    ...    ${\n}2${\n}10.1038/nature12373${\n}${\n}n${\n}
+
+    ${tulos}=    Run Process
+    ...    dotnet
+    ...    ${DLL}
+    ...    stdin=${syote}
+    ...    cwd=${APP_DIR}
+    ...    timeout=60s
+
+    Should Be Equal As Integers    ${tulos.rc}    0
+    Should Contain    ${tulos.stdout}    Lähdettä ei lisätty.
+
+    ${sisalto}=    Get File    ${DATA_FILE}
+    Should Not Contain    ${sisalto}    2|
+
 *** Keywords ***
 Valmistele testiymparisto
     ${dll}=    Normalize Path
