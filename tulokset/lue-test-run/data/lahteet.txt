@@ -1,0 +1,4 @@
+1|Kirja|Clean Code|Robert Martin|2008|#ohjelmointi
+2|Artikkeli|No Silver Bullet|Frederick Brooks|1986|#ohjelmistokehitys
+3|Kirja|Refactoring|Martin Fowler|1999|#ohjelmointi
+4|Verkkosivu|C# opas|Liisa Aalto|2022|#csharp

@@ -10,6 +10,7 @@ ${TEST_ROOT}    ${OUTPUT DIR}${/}robot-test-run
 ${APP_DIR}      ${TEST_ROOT}${/}src${/}bin${/}Debug${/}net11.0
 ${DATA_DIR}     ${TEST_ROOT}${/}data
 ${DATA_FILE}    ${DATA_DIR}${/}lahteet.txt
+${SOURCE_APP_DIR}    ${CURDIR}${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0
 
 *** Test Cases ***
 Lahteen nimen muuttaminen onnistuu
@@ -77,15 +78,18 @@ Lahteen tyypin tekijan ja vuoden muuttaminen onnistuu
 
 *** Keywords ***
 Valmistele testiymparisto
-    ${dll}=    Normalize Path
-    ...    ${CURDIR}${/}..${/}..${/}src${/}bin${/}Debug${/}net11.0${/}miniproji.dll
-    Set Suite Variable    ${DLL}    ${dll}
-
-    File Should Exist    ${DLL}
+    ${source_dll}=    Normalize Path
+    ...    ${SOURCE_APP_DIR}${/}miniproji.dll
+    File Should Exist    ${source_dll}
 
     Remove Directory    ${TEST_ROOT}    recursive
     Create Directory    ${APP_DIR}
+    Copy Files    ${SOURCE_APP_DIR}${/}*    ${APP_DIR}
     Create Directory    ${DATA_DIR}
+
+    ${dll}=    Normalize Path    ${APP_DIR}${/}miniproji.dll
+    Set Suite Variable    ${DLL}    ${dll}
+    File Should Exist    ${DLL}
 
     Create File    ${DATA_FILE}
     ...    1|Kirja|Vanha kirja|Vanha tekija|2020${\n}
