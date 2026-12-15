@@ -1,6 +1,7 @@
 # Ohjelmistotuotanto - Ryhmä 3 miniprojekti
 [Projektin backlog](https://docs.google.com/spreadsheets/d/1WhkS42En0qwV-iNKMXV1Y5yeEsKkszIruz_aUnhb2qA/edit?usp=sharing)
 [![codecov](https://codecov.io/gh/topiasisojarvi/ohtu-ryhma3/graph/badge.svg?token=ZL7ZMARKKM)](https://codecov.io/gh/topiasisojarvi/ohtu-ryhma3)
+[![CI](https://github.com/topiasisojarvi/ohtu-ryhma3/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/topiasisojarvi/ohtu-ryhma3/actions/workflows/main.yml)
 
 ## Definition of done:
 
@@ -26,3 +27,14 @@ Käynnistyttyään sovellus antaa ohjeet mahdollisista toimenpiteistä:
 - M = muokkaa lähdettä
 - P = poista lähde
 - B = muunna BibTeX-muotoon
+
+## C#-koodin laaduntarkastus
+
+Projektissa käytetään automaattista C#-koodin laaduntarkastusta GitHub Actionsissa.
+
+Laaduntarkastus sisältää:
+- Koodin muotoilun tarkastuksen (dotnet format)
+- Staattisen koodianalyysin käytössä olevilla säännöillä
+- Käännösvaroitusten tarkastuksen (dotnet build -warnaserror)
+
+Laaduntarkastuksen raportit ovat ladattavissa GitHub Actionsin Artifacts-osiosta nimellä lint-report.
