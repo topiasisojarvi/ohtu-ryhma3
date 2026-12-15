@@ -10,7 +10,7 @@ dotnet_diagnostic.IDE0040.severity = none
 dotnet_diagnostic.IDE0011.severity = warning
 dotnet_diagnostic.IDE0059.severity = warning
 dotnet_diagnostic.CA1866.severity = none
-dotnet_diagnostic.CA2211.severity = none #lisaa-luokan polku kokeillaan 
+dotnet_diagnostic.CA2211.severity = none
 # CA1050: pienessä sovelluksessa tyypit ovat tarkoituksella globaalissa nimiavaruudessa.
 dotnet_diagnostic.CA1050.severity = none
 dotnet_diagnostic.CA1852.severity = none
