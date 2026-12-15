@@ -4,9 +4,13 @@ using System.Linq;
 
 public class Lukija
 {
-    const string OletusPolku = "../../../../data/lahteet.txt";
-    public static List<string> Suorita(string polku = OletusPolku)
+    static readonly string OletusPolku = Path.GetFullPath(
+        Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "data", "lahteet.txt"));
+
+    public static List<string> Suorita(string? polku = null)
     {
+        polku ??= OletusPolku;
+
         Console.WriteLine("Hakusana: (tyhjä=kaikki)");
         string hakusana = Console.ReadLine() ?? "";
 
