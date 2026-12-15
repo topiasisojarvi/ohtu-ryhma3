@@ -14,16 +14,12 @@ public class Lukija
         string tyyppi = Console.ReadLine() ?? "";
 
         Console.WriteLine("Julkaisuvuosi vähintään (tyhjä=kaikki)");
-        int.TryParse(Console.ReadLine(), out int minVuosi);
+        if (!int.TryParse(Console.ReadLine(), out int minVuosi)) minVuosi = 0;
 
-
-        using StreamReader lukija = new StreamReader(polku);
+        using StreamReader lukija = new(polku);
         string? rivi;
 
-
-        List<string> suodatetut = new List<string> { };
-
-
+        List<string> suodatetut = new();
 
         rivi = lukija.ReadLine();
         while (rivi != null)
@@ -42,7 +38,7 @@ public class Lukija
                 continue;
             }
 
-            int.TryParse(osat[4], out int vuosi);
+            if (!int.TryParse(osat[4], out int vuosi)) vuosi = 0;
 
             bool tyyppiOk = string.IsNullOrEmpty(tyyppi) || osat[1].Equals(tyyppi, StringComparison.OrdinalIgnoreCase);
             bool vuosiOk = vuosi >= minVuosi;

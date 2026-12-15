@@ -16,6 +16,11 @@ jobs:
           dotnet-version: "11.0.x"
       - name: Restore dependencies
         run: dotnet restore
+      # C# koodin laaduntarkistus
+      - name: Check C# code formatting
+        run: dotnet format ReferenceManager.slnx --verify-no-changes
+      - name: Check C# code quality
+        run: dotnet build ReferenceManager.slnx --no-incremental -warnaserror
       - name: Build
         run: dotnet build tests/ReferenceManager.Tests/ReferenceManager.Tests.csproj --no-restore -c Release
       - name: Run tests

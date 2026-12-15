@@ -10,7 +10,7 @@ public class Poista
     {
         Console.WriteLine("Valitse poistettava lähde: ");
 
-        List<string> rivit = new List<string>();
+        List<string> rivit = new();
 
         foreach (string rivi in File.ReadLines(polku))
         {
@@ -40,6 +40,5 @@ public class Poista
 
         Console.WriteLine("Lähde poistettu");
     }
-
 
 }

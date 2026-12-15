@@ -9,7 +9,7 @@ public class BibtexMuunnin
     {
         string ekaAuthor = authors.Split(',', StringSplitOptions.TrimEntries)[0];
         string[] nameParts = ekaAuthor.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        return nameParts.Length == 0 ? "" : nameParts[nameParts.Length - 1];
+        return nameParts.Length == 0 ? "" : nameParts[^1];
     }
 
     // Parametriton Suorita-metodi kutsuu parametrillista Suorita-metodia, joka suorittaa varsinaisen muunnoksen.
@@ -21,10 +21,10 @@ public class BibtexMuunnin
     {
         // Määritetään syöte- ja tulostetiedostojen polut.
         Console.WriteLine("Anna syötetiedoston nimi (ilman tiedostopäätettä):");
-        string InputTiedostoNimi = Console.ReadLine();
+        string? InputTiedostoNimi = Console.ReadLine();
         // Käyttäjä saa päättää tulostetiedoston nimen, mutta syötetiedosto on aina sama.
         Console.WriteLine("Anna tulostetiedoston nimi (ilman tiedostopäätettä):");
-        string TiedostoNimi = Console.ReadLine();
+        string? TiedostoNimi = Console.ReadLine();
 
         // Jos käyttäjä ei anna nimeä, ohjelma sulkeutuu.
         if (string.IsNullOrWhiteSpace(TiedostoNimi))
@@ -45,7 +45,7 @@ public class BibtexMuunnin
         string tyyppiSuodatin = Console.ReadLine() ?? "";
 
         Console.WriteLine("Julkaisuvuosi vähintään (tyhjä = kaikki):");
-        int.TryParse(Console.ReadLine(), out int minVuosi);
+        if (!int.TryParse(Console.ReadLine(), out int minVuosi)) minVuosi = 0;
 
         string InputTiedosto = args.Length > 0
             ? args[0]
@@ -69,11 +69,10 @@ public class BibtexMuunnin
             foreach (var line in File.ReadLines(TempTiedosto))
             {
                 if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith(";")) continue;
-                
                 var parts = line.Split('|', StringSplitOptions.TrimEntries);
                 if (parts.Length < 5) continue;
 
-                int.TryParse(parts[4], out int julkaisuvuosi);
+                if (!int.TryParse(parts[4], out int julkaisuvuosi)) julkaisuvuosi = 0;
                 bool tyyppiOk = string.IsNullOrEmpty(tyyppiSuodatin) ||
                     parts[1].Equals(tyyppiSuodatin, StringComparison.OrdinalIgnoreCase);
                 bool vuosiOk = julkaisuvuosi >= minVuosi;
@@ -81,7 +80,6 @@ public class BibtexMuunnin
                     line.Contains(hakusana, StringComparison.OrdinalIgnoreCase);
 
                 if (!tyyppiOk || !vuosiOk || !sanaOk) continue;
-                
                 string id = parts[0];
                 string tyyppi = parts[1];
                 string nimi = parts[2];
