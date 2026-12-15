@@ -5,9 +5,15 @@ using System.Collections.Generic;
 
 public class Poista
 {
-    static readonly string polku = Path.GetFullPath(
+    static readonly string OletusPolku = Path.GetFullPath(
         Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "data", "lahteet.txt"));
+
     public static void Suorita()
+    {
+        Suorita(OletusPolku);
+    }
+
+    public static void Suorita(string polku)
     {
         Console.WriteLine("Valitse poistettava lähde: ");
 

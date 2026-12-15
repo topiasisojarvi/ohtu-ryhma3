@@ -13,10 +13,8 @@ public class UnitTest1
         string testikansio = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
 
         string dataKansio = Path.Combine(testikansio, "data");
-        string srcKansio = Path.Combine(testikansio, "src", "bin", "Debug", "net11.0");
 
         Directory.CreateDirectory(dataKansio);
-        Directory.CreateDirectory(srcKansio);
 
         string tiedosto = Path.Combine(dataKansio, "lahteet.txt");
 
@@ -25,17 +23,14 @@ public class UnitTest1
             "2|artikkeli|No Silver Bullet|Fred Brooks|1986"
         });
 
-        string vanhaHakemisto = Environment.CurrentDirectory;
         TextReader vanhaSyote = Console.In;
 
         try
         {
-            Environment.CurrentDirectory = srcKansio;
-
             //poistettava
             Console.SetIn(new StringReader("1"));
 
-            Poista.Suorita();
+            Poista.Suorita(tiedosto);
 
             string[] rivit = File.ReadAllLines(tiedosto);
 
@@ -48,7 +43,6 @@ public class UnitTest1
         finally
         {
             Console.SetIn(vanhaSyote);
-            Environment.CurrentDirectory = vanhaHakemisto;
             Directory.Delete(testikansio, true);
         }
     }
