@@ -118,6 +118,22 @@ Hakuehdoilla ei loydy tuloksia
     Should Be Equal As Integers    ${tulos.rc}    0
     Should Contain    ${tulos.stdout}    Tiedosto on tyhjä tai hakuehdoilla ei löytynyt yhtäkään lähdettä
 
+Hakusanalla tagin perusteella hakeminen onnistuu
+    ${syote}=    Set Variable
+    ...    L${\n}ohjelmointi${\n}${\n}${\n}
+
+    ${tulos}=    Run Process
+    ...    dotnet
+    ...    ${DLL}
+    ...    stdin=${syote}
+    ...    cwd=${APP_DIR}
+
+    Should Be Equal As Integers    ${tulos.rc}    0
+    Should Contain    ${tulos.stdout}    Clean Code
+    Should Contain    ${tulos.stdout}    Refactoring
+    Should Not Contain    ${tulos.stdout}    No Silver Bullet
+    Should Not Contain    ${tulos.stdout}    C# opas
+
 *** Keywords ***
 Valmistele testiymparisto
     ${dll}=    Normalize Path
