@@ -1,9 +1,12 @@
-;Puolipisteet toimivat kommentteina, joten rivit joissa niitä on ohitetaan
-;id|tyyppi|nimi	  |tekijä, 2. tekijä |vuosiluku : useat tekijät erotetaan ','
-1|kirja|Clean Code|Robert C. Martin|2010
-2|artikkeli|No Silver Bullet|Fred Brooks|1986
-4|kirja|Refactoring|Martin Fowler|1999
-5|kirja|The Mythical Man-Month|Fred Brooks|1975
-
-6|Kirja|Neuromechanics of human movement|roger enoka|2008
-7|Kirja|Testikirja|Testi Testinen, Pentti Penttinen|2020|#testi
+; Puolipisteellä alkavat rivit ohitetaan
+; id|tyyppi|nimi|tekijät|vuosiluku|tägit
+1|kirja|The Mythical Man-Month|Fred Brooks|1975|
+2|artikkeli|No Silver Bullet|Fred Brooks|1986|
+3|kirja|Neuromechanics of human movement|Roger Enoka|2008|
+4|kirja|Refactoring|Martin Fowler|1999|
+5|kirja|Design Patterns|Erich Gamma, Richard Helm|1994|#ohjelmointi, #suunnittelu
+6|kirja|The Pragmatic Programmer|Andrew Hunt, David Thomas|1999|#ohjelmointi
+7|kirja|Clean Code|Robert C. Martin|2010|
+8|kirja|Clean Architecture|Robert C. Martin|2017|#arkkitehtuuri
+9|artikkeli|The Cathedral and the Bazaar|Eric S. Raymond|1999|#avoin lähdekoodi
+10|artikkeli|Computing Machinery and Intelligence|Alan Turing|1950|#tekoäly
