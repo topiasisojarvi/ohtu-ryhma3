@@ -18,9 +18,17 @@ jobs:
         run: dotnet restore
       # C# koodin laaduntarkistus
       - name: Check C# code formatting
-        run: dotnet format ReferenceManager.slnx --verify-no-changes
+        run: dotnet format ReferenceManager.slnx --verify-no-changes --verbosity detailed > format.txt 2>&1
       - name: Check C# code quality
-        run: dotnet build ReferenceManager.slnx --no-incremental -warnaserror
+        run: dotnet build ReferenceManager.slnx --no-incremental -warnaserror > build.txt 2>&1
+      - name: Upload lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report
+          path: |
+            format.txt
+            build.txt
       - name: Build
         run: dotnet build tests/ReferenceManager.Tests/ReferenceManager.Tests.csproj --no-restore -c Release
       - name: Run tests
