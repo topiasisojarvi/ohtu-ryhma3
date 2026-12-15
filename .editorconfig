@@ -4,8 +4,24 @@ root = true
 indent_style = space
 indent_size = 4
 csharp_prefer_braces = when_multiline
+dotnet_style_prefer_collection_expression = false
+dotnet_diagnostic.IDE0008.severity = none
+dotnet_diagnostic.IDE0040.severity = none
 dotnet_diagnostic.IDE0011.severity = warning
 dotnet_diagnostic.IDE0059.severity = warning
+dotnet_diagnostic.CA1866.severity = none
+dotnet_diagnostic.CA2211.severity = none #lisaa-luokan polku kokeillaan 
+# CA1050: pienessä sovelluksessa tyypit ovat tarkoituksella globaalissa nimiavaruudessa.
+dotnet_diagnostic.CA1050.severity = none
+dotnet_diagnostic.CA1852.severity = none
+# Kulttuuririippuvuus (CA1304, CA1305, CA1310, CA1311, CA1862):
+# sovellus on suomenkielinen komentorivityökalu, jota ajetaan yhdellä kielialueella.
+# Lokalisointia ei tueta, joten kulttuurikohtainen käytös ei ole riski.
+dotnet_diagnostic.CA1304.severity = none
+dotnet_diagnostic.CA1305.severity = none
+dotnet_diagnostic.CA1310.severity = none
+dotnet_diagnostic.CA1311.severity = none
+dotnet_diagnostic.CA1862.severity = none
 
 [tests/**.cs]
 dotnet_diagnostic.CA1707.severity = none

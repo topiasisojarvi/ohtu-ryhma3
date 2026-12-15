@@ -4,7 +4,7 @@ using System.Text.Json;
 public class Lisaa
 {
     public static string polku = "../../../../data/lahteet.txt";
-    public async static Task Suorita()
+    public static async Task Suorita()
     {
         Console.WriteLine("1) Lisää lähteen tiedot itse");
         Console.WriteLine("2) Lisää lähde DOI-tunnisteella");
@@ -37,7 +37,7 @@ public class Lisaa
         string tekija = string.Join(", ", tekijat);
 
         string vuosi = LueVuosi();
-        string tagit = haeTagit();
+        string tagit = HaeTagit();
 
         string line = string.Join("|", id, tyyppi, nimi, tekija, vuosi, tagit);
 
@@ -58,7 +58,7 @@ public class Lisaa
             Console.Write("Valinta: ");
 
             string? syote = Console.ReadLine();
-            if (syote == null) throw new EndOfStreamException("Syöte loppui.");
+            _ = syote ?? throw new EndOfStreamException("Syöte loppui.");
 
             if (int.TryParse(syote, out int valinta) && valinta >= 1 && valinta <= Tyypit.Length)
             {
@@ -75,15 +75,13 @@ public class Lisaa
         {
             Console.Write("Vuosiluku: ");
             string? syote = Console.ReadLine();
-            if (syote == null) throw new EndOfStreamException("Syöte loppui.");
-            
+            _ = syote ?? throw new EndOfStreamException("Syöte loppui.");
             if (int.TryParse(syote, out int vuosi) && vuosi >= 1 && vuosi <= DateTime.Now.Year) return vuosi.ToString();
-            
             Console.WriteLine("Anna kelvollinen vuosiluku.");
         }
     }
 
-    private static string haeTagit()
+    private static string HaeTagit()
     {
         Console.WriteLine("Tagit (tyhjä rivi + enter lopettaa lisäämisen):");
         var tagit = new List<string>();
@@ -125,10 +123,10 @@ public class Lisaa
             Console.WriteLine("Virheellinen DOI-tunniste.");
             return;
         }
-        doi = doi.Substring(alku);
+        doi = doi[alku..];
 
         //yhteys DOI-palveluun
-        using HttpClient client = new HttpClient();
+        using HttpClient client = new();
         //tiedot json muodossa
         client.DefaultRequestHeaders.Add("Accept", "application/vnd.citationstyles.csl+json");
 
@@ -177,7 +175,7 @@ public class Lisaa
             }
 
             //kysytään tägit
-            string tagit = haeTagit();
+            string tagit = HaeTagit();
 
             //Muutetaan mahdolliset palvelusta saadut tyypit omiksi tyypeiksi, = muu jos ei löydy meidän tyypeistä
             string raaka = Kentta(tiedot, "type").ToLower();
@@ -186,7 +184,6 @@ public class Lisaa
             else if (raaka.Contains("book") || raaka == "chapter") tyyppi = "Kirja";
             else if (raaka.Contains("web") || raaka.Contains("blog")) tyyppi = "Verkkosivu";
             else if (raaka == "motion_picture") tyyppi = "Video";
-            
             Console.WriteLine("\nNimi: " + nimi);
             Console.WriteLine("Tekijät: " + kirjoittajat);
             Console.WriteLine("Vuosi: " + vuosi);
@@ -202,7 +199,7 @@ public class Lisaa
                 return;
             }
 
-            //tallennettav rivi
+            //tallennettava rivi
             string line = string.Join("|", GetNextId(polku), tyyppi, nimi, kirjoittajat, vuosi, tagit);
 
             File.AppendAllText(polku, line + Environment.NewLine);
@@ -220,7 +217,7 @@ public class Lisaa
     {
         if (e.TryGetProperty(avain, out var arvo))
         {
-            if (arvo.ValueKind == JsonValueKind.String) 
+            if (arvo.ValueKind == JsonValueKind.String)
             {
                 return arvo.GetString() ?? "";
             }
@@ -233,8 +230,7 @@ public class Lisaa
     //Siivoaa ylimääräiset välit, sekä "|", koska käytämme niitä erottimina
     private static string Siisti(string? teksti)
     {
-        if (teksti == null) teksti = "";
-        
+        teksti ??= "";
         teksti = teksti.Replace("|", " ");
 
         string[] sanat = teksti.Split(
