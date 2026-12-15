@@ -228,7 +228,7 @@ public class LisaaTestit
     }
 
     [Fact]
-     public static void VirheellinenRivi_Ohitetaan()
+    public void VirheellinenRivi_Ohitetaan()
     {
         string kansio = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
         Directory.CreateDirectory(kansio);
