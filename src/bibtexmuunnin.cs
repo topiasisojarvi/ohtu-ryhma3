@@ -4,6 +4,11 @@ using System.Linq;
 using System.Text;
 public class BibtexMuunnin
 {
+    private static string OletusDataPolku(string tiedostonimi)
+    {
+        return Path.GetFullPath(
+            Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "data", tiedostonimi));
+    }
 
     private static string EnsimmaisenKirjoittajanSukunimi(string authors)
     {
@@ -49,11 +54,11 @@ public class BibtexMuunnin
 
         string InputTiedosto = args.Length > 0
             ? args[0]
-            : Path.Combine("..", "data", InputTiedostoNimi + ".txt");
+            : OletusDataPolku(InputTiedostoNimi + ".txt");
 
         string OutputTiedosto = args.Length > 1
             ? args[1]
-            : Path.Combine("..", "data", TiedostoNimi + ".bib");
+            : OletusDataPolku(TiedostoNimi + ".bib");
 
         string TempTiedosto = Path.GetTempFileName();
         try
