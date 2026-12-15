@@ -226,4 +226,47 @@ public class LisaaTestit
             }
         }
     }
+
+    [Fact]
+     public static void VirheellinenRivi_Ohitetaan()
+    {
+        string kansio = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
+        Directory.CreateDirectory(kansio);
+        string tiedosto = Path.Combine(kansio, "lahteet.txt");
+
+        try
+        {
+            File.WriteAllLines(tiedosto, new[]
+            {
+                "1|Kirja|Clean Code|Robert Martin|2008",
+                "Virheellinen rivi",
+                "2|Artikkeli|No Silver Bullet|Fred Brooks|1986"
+            });
+
+            TextReader vanhaSyote = Console.In;
+            TextWriter vanhaTulostus = Console.Out;
+
+            try
+            {
+                Console.SetIn(new StringReader("\n\n\n"));
+                Console.SetOut(new StringWriter());
+
+                var tulokset = Lukija.Suorita(tiedosto);
+
+                Assert.Equal(2, tulokset.Count);
+                Assert.Contains(tulokset, r => r.Contains("Clean Code"));
+                Assert.Contains(tulokset, r => r.Contains("No Silver Bullet"));
+                Assert.DoesNotContain(tulokset, r => r.Contains("Virheellinen"));
+            }
+            finally
+            {
+                Console.SetIn(vanhaSyote);
+                Console.SetOut(vanhaTulostus);
+            }
+        }
+        finally
+        {
+            Directory.Delete(kansio, true);
+        }
+    }
 }
