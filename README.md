@@ -2,6 +2,7 @@
 [Projektin backlog](https://docs.google.com/spreadsheets/d/1WhkS42En0qwV-iNKMXV1Y5yeEsKkszIruz_aUnhb2qA/edit?usp=sharing)
 [![codecov](https://codecov.io/gh/topiasisojarvi/ohtu-ryhma3/graph/badge.svg?token=ZL7ZMARKKM)](https://codecov.io/gh/topiasisojarvi/ohtu-ryhma3)
 [![CI](https://github.com/topiasisojarvi/ohtu-ryhma3/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/topiasisojarvi/ohtu-ryhma3/actions/workflows/main.yml)
+[Loppuraportti] (https://docs.google.com/document/d/1VztVnEjfuGGYM6aDw20YuZ7uMYuTTeW5tgD_lepxLzw/edit?usp=sharing)
 
 ## Definition of done:
 
